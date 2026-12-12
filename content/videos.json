@@ -1,0 +1,7 @@
+{
+  "videos": [
+    { "id": "B8by1vv0DH4", "title": "Only 80s & 90s kids can answer these", "views": 0, "published": "2026-11-29", "seconds": 30, "category": "quiz", "thumbnail": "", "enabled": true },
+    { "id": "oPVe7D4_tkM", "title": "80s & 90s toy box this or that", "views": 0, "published": "2026-12-07", "seconds": 30, "category": "toys", "thumbnail": "", "enabled": true },
+    { "id": "Nl4wftPpwG4", "title": "Only true Mario fans get 4/4", "views": 0, "published": "2026-12-01", "seconds": 30, "category": "games", "thumbnail": "", "enabled": false, "note": "Names a third-party trademark. Hidden until Aaron reviews it." }
+  ]
+}

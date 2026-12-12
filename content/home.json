@@ -1,0 +1,99 @@
+{
+  "badge": "New Shorts all week",
+  "headline": [
+    "Totally",
+    "RAD."
+  ],
+  "intro": "Quizzes, games, cartoons and toys from the 80s and 90s. Watch the latest, then shop retro-inspired gear.",
+  "heroVideo": "B8by1vv0DH4",
+  "startHere": [
+    "B8by1vv0DH4",
+    "oPVe7D4_tkM"
+  ],
+  "marquee": [
+    "Games",
+    "Cartoons",
+    "Toys",
+    "Saturday mornings",
+    "1989",
+    "Rad"
+  ],
+  "sections": {
+    "mostWatched": {
+      "eyebrow": "Fan favorites",
+      "heading": "Most watched"
+    },
+    "numbers": {
+      "eyebrow": "By the numbers",
+      "heading": "The channels, live",
+      "text": "Follower and view counts from every platform. Live when the stats feed is connected."
+    },
+    "library": {
+      "eyebrow": "The library",
+      "heading": "Pick your vibe"
+    },
+    "feed": {
+      "eyebrow": "Latest posts",
+      "heading": "Straight from the feeds",
+      "text": "The newest posts from TikTok, YouTube, Instagram and Facebook."
+    },
+    "shop": {
+      "eyebrow": "The shop",
+      "heading": "Wear the decade",
+      "text": "Retro-inspired gear, original designs only."
+    },
+    "follow": {
+      "eyebrow": "Stay tuned",
+      "heading": "Follow along"
+    },
+    "how": {
+      "eyebrow": "How it's made",
+      "heading": "Three steps to rad"
+    }
+  },
+  "howSteps": [
+    {
+      "title": "Dig up the facts",
+      "text": "Every fact is checked against a real source before it goes in a script."
+    },
+    {
+      "title": "Cut it fast",
+      "text": "Quick, punchy edits with on-screen text and retro sound effects."
+    },
+    {
+      "title": "Post every week",
+      "text": "New Shorts and posts go out on YouTube, TikTok, Instagram and Facebook."
+    }
+  ],
+  "finalCta": {
+    "headline": [
+      "Never miss",
+      "a Saturday."
+    ],
+    "text": "Subscribe on YouTube and follow on TikTok for new quizzes every week.",
+    "button": "Subscribe on YouTube"
+  },
+  "shopEmpty": "Our first drop is in design. Get notified when it's ready.",
+  "libraryFilters": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "quiz",
+      "label": "Quizzes"
+    },
+    {
+      "id": "games",
+      "label": "Games"
+    },
+    {
+      "id": "toys",
+      "label": "Toys"
+    },
+    {
+      "id": "cartoons",
+      "label": "Cartoons"
+    }
+  ]
+}

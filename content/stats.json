@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-12",
+  "source": "Upload-Post analytics, profile radsaturday, read 2026-12-12. Facebook not yet read.",
+  "totals": [
+    {
+      "value": 25,
+      "label": "followers across YouTube, TikTok and Instagram",
+      "live": "followers"
+    },
+    {
+      "value": 24,
+      "label": "TikTok posts counted in the last 30 days",
+      "live": ""
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "youtube",
+      "name": "YouTube",
+      "followers": 7,
+      "followersLabel": "subscribers",
+      "views": 9480,
+      "viewsLabel": "video views, stale snapshot",
+      "likes": 135,
+      "comments": 7,
+      "spark": []
+    },
+    {
+      "platform": "tiktok",
+      "name": "TikTok",
+      "followers": 17,
+      "followersLabel": "followers",
+      "views": 5294,
+      "viewsLabel": "views, last 30 days",
+      "likes": 144,
+      "comments": 31,
+      "spark": []
+    },
+    {
+      "platform": "instagram",
+      "name": "Instagram",
+      "followers": 1,
+      "followersLabel": "followers",
+      "views": 1762,
+      "viewsLabel": "views, last 30 days",
+      "likes": 10,
+      "comments": 0,
+      "spark": []
+    },
+    {
+      "platform": "facebook",
+      "name": "Facebook",
+      "followers": 0,
+      "followersLabel": "page followers",
+      "views": 0,
+      "viewsLabel": "views",
+      "likes": 0,
+      "comments": 0,
+      "spark": []
+    }
+  ],
+  "highlights": [
+    {
+      "value": "4",
+      "label": "platforms with a live Rad Saturday account",
+      "live": ""
+    },
+    {
+      "value": "24",
+      "label": "TikTok videos published (video count, Upload-Post)",
+      "live": ""
+    }
+  ]
+}

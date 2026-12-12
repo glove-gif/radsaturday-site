@@ -1,0 +1,35 @@
+# Pages CMS config. Edit every content file in the CMS UI.
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: url, label: Site URL, type: string }
+      - { name: shopUrl, label: Artist Shop storefront URL, type: string, description: "Leave empty until the store is live." }
+      - { name: googleTitle, label: Google title, type: string }
+      - { name: googleDescription, label: Google description, type: text }
+  - name: videos
+    label: Videos
+    type: file
+    path: content/videos.json
+    fields:
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        fields:
+          - { name: id, label: YouTube ID, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: views, label: Views, type: number }
+          - { name: category, label: Category, type: select, options: [quiz, games, toys, cartoons] }
+          - { name: enabled, label: Show on site, type: boolean }
+  - name: merch
+    label: Shop
+    type: file
+    path: content/merch.json
+    fields:
+      - { name: status, label: Status, type: select, options: [coming-soon, live] }
+      - { name: badge, label: Badge text, type: string }
+      - { name: copy, label: Copy, type: text }
