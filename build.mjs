@@ -116,9 +116,8 @@ const hero = `
 
 const statStrip = (() => {
   const plats = stats.platforms;
-  const followers = plats.reduce((a, p) => a + (p.followers || 0), 0);
+  // Follower counts are hidden on purpose for now (too low to show).
   const tiles = [
-    { value: followers, label: "followers across platforms", live: "followers" },
     { value: plats.find((p) => p.platform === "youtube")?.views || 0, label: "YouTube video views", live: "" },
     { value: plats.find((p) => p.platform === "tiktok")?.views || 0, label: "TikTok views, last 30 days", live: "" },
     { value: plats.find((p) => p.platform === "instagram")?.views || 0, label: "Instagram views, last 30 days", live: "" },
@@ -152,7 +151,6 @@ const numbers = `
     ${stats.platforms.map((p) => `
     <article class="plat-card">
       <header><span class="plat-icon">${platformIcon[p.platform] || "•"}</span><strong>${esc(p.name)}</strong></header>
-      <div class="plat-big"><span data-count="${p.followers}" ${["youtube","tiktok","instagram","facebook"].includes(p.platform) ? `data-live-platform="${p.platform}" data-live-field="followers"` : ""}>${fmt(p.followers)}</span> <small>${esc(p.followersLabel)}</small></div>
       ${spark(p.spark)}
       <dl><div><dt>${esc(p.viewsLabel)}</dt><dd>${fmt(p.views)}</dd></div><div><dt>likes</dt><dd>${fmt(p.likes)}</dd></div><div><dt>comments</dt><dd>${fmt(p.comments)}</dd></div></dl>
     </article>`).join("")}
