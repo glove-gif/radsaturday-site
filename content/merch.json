@@ -103,14 +103,23 @@
       "sku": "RS-D2-STK",
       "name": "Continue? I'm Not Done Yet sticker",
       "type": "sticker",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$3.50",
       "priceCents": 350,
       "blurb": "Original kiss-cut sticker with a pixel heart and continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "sticker-kisscut",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-continue.png",
+          "alt": "Original pixel-heart sticker reading Continue? I'm not done yet.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulVariantId": 10163,
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-continue.png"
     },
     {
       "sku": "RS-D2-MUG",
@@ -168,14 +177,23 @@
       "sku": "RS-D3-STK",
       "name": "Rewind. Don't Ask. sticker",
       "type": "sticker",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$3.50",
       "priceCents": 350,
       "blurb": "Original VHS-style kiss-cut sticker.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "sticker-kisscut",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-rewind.png",
+          "alt": "Original VHS cassette sticker reading Rewind. Don't ask.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulVariantId": 10163,
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-rewind.png"
     },
     {
       "sku": "RS-D3-MUG",
