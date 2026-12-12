@@ -51,6 +51,7 @@ export default async function handler(req, res) {
   form.append("line_items[0][price_data][unit_amount]", String(item.priceCents));
   form.append("line_items[0][price_data][product_data][name]", item.name);
   form.append("metadata[sku]", item.sku);
+  form.append("metadata[quantity]", String(qty));
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
