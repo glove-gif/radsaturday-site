@@ -5,9 +5,10 @@ Build a one-page retro lifestyle website for **Rad Saturday**, an 80s/90s pop cu
 1. **Shop:** sell merchandise made from original designs. Products are sold through **Artist Shops** (Aaron is already logged in there).
 2. **Feed:** show the latest posts and videos from TikTok, YouTube, Instagram and Facebook.
 3. **Brand:** feel like a retro lifestyle label, not a YouTube channel page.
-4. **Stats:** show live follower and view numbers, with a baked-in fallback.
 
-This brief is based on the Diode Creative Media creator blueprint (`cjfastplay.com`). Reuse its structure: one static page, a Node build script, one serverless stats function, and Pages CMS for editing. Change the look, the shop and the feed as described below.
+**Decision (Aaron): no public stats.** The site shows no follower, view or like numbers. The stat strip, `api/stats.js` and the stats sync are removed from scope.
+
+This brief is based on the Diode Creative Media creator blueprint (`cjfastplay.com`). Reuse its structure: one static page, a Node build script, a serverless feed function, and Pages CMS for editing. Change the look, the shop and the feed as described below.
 
 Do not invent facts about the brand, products, prices or numbers. If a value is missing, use the placeholder in `content/` and list it in the final report.
 
@@ -40,7 +41,7 @@ Claude Code must add the checks in §7 and §11 to the build. A product with unc
 | TikTok | @radsaturday | Connected to Upload-Post. Check the connected handle before any reconnect. |
 | Instagram | @radsaturdayretro | @radsaturday is held by Instagram. |
 | Facebook | facebook.com/radsaturday | Page ID `1561239240396119`. |
-| Upload-Post | profile `radsaturday` | All four platforms connected. Used for live stats and the feed. |
+| Upload-Post | profile `radsaturday` | All four platforms connected. Used for the feed. |
 
 Domain candidates, **not yet bought**: `radsaturday.com`, `radsaturday.tv`, `radrerun.com`. Set the domain in `content/settings.json`. Do not buy a domain without Aaron's approval.
 
@@ -86,7 +87,6 @@ Use the blueprint stack:
 
 - `build.mjs`: plain Node, zero dependencies. Reads `content/*.json`, validates it and writes `dist/`.
 - `public/`: `styles.css`, `app.js`, `404.html`, `robots.txt`, `sitemap.xml`, fonts, images and media.
-- `api/stats.js`: Vercel serverless function. Reads Upload-Post analytics for profile `radsaturday` (YouTube, Instagram, TikTok, Facebook). Cached 1 hour.
 - `api/feed.js`: Vercel serverless function. Returns the latest posts from each platform (see §5). Cached 1 hour.
 - `vercel.json`: build command, output dir, security headers, caching.
 - `.pages.yml`: Pages CMS config.
@@ -104,7 +104,7 @@ Environment variables (set in Vercel, never in the repo):
 |---|---|---|
 | 1 | Nav | Logo, links (Watch, Shop, Feed, About, FAQ), **Shop** button. Collapse links at ≤920px. |
 | 2 | Hero | Headline (second line in gradient). Intro line. Buttons: **Shop the drop** and **Watch the latest**. Right side: the most-watched Short loop in a retro TV frame. |
-| 3 | Stat strip | Four count-up numbers from `api/stats` with a fallback. Example: followers across platforms, YouTube views, 30-day views. |
+| 3 | (Removed) | No stat strip. Public stats are out of scope. |
 | 4 | Shop preview | Four product cards. Full shop is at #shop. |
 | 5 | Latest from the channels | Feed cards from all four platforms (see §5). Filter tabs: All / TikTok / YouTube / Instagram / Facebook. |
 | 6 | Video library | Filter tabs (All / Quick quizzes / Long-form / Shorts / Retro gaming). 12 items, then **Show 12 more**. Click opens the YouTube player (`youtube-nocookie.com`) in a `<dialog>`. |
@@ -183,7 +183,6 @@ Every word, link, image and number comes from `content/*.json`. Nothing is hard-
 |---|---|
 | `settings.json` | name, handle, URL, shopUrl, Google title/description, social links, footer credit |
 | `home.json` | hero, section headings, marquee words, FAQ intro, follow text, how-it's-made steps |
-| `stats.json` | totals, per-platform cards, highlights, `updated` date. **Keep every `live` key.** |
 | `videos.json` | id, title, views, published, seconds, category, thumbnail, enabled |
 | `feed.json` | fallback feed items (see §5) |
 | `merch.json` | products (see §6) |
@@ -198,24 +197,16 @@ Validation in `build.mjs`:
 
 ---
 
-## 9. Live stats
+## 9. Stats (removed)
 
-`api/stats.js` mirrors the blueprint:
-- Calls Upload-Post analytics for profile `radsaturday` (YouTube, Instagram, TikTok, Facebook).
-- Returns channel-level counts only: followers, views, likes, comments, and a 14-day sparkline for complete days.
-- Drops all audience demographics before the response reaches the page.
-- Labels a new platform as "views, first N days" if it has under 30 days of history.
-- Keeps the old number when a follower count comes back as zero (a bad read).
-- Caches with `s-maxage=3600, stale-while-revalidate=86400`. Returns 503 without a key and 502 on upstream failure.
-- The page swaps in live numbers only if all platforms return. Otherwise it keeps the baked-in numbers.
+Public stats are out of scope (Aaron's decision, 2026-12). The site does not display follower, view, like or comment counts, and does not call Upload-Post analytics. `api/stats.js` should not be built. If it exists in the repo, remove it.
 
 Weekly task (Mondays, about 6 AM Central):
-1. Refresh `stats.json` from Upload-Post analytics. Keep every `live` key.
-2. Sync `videos.json` from the YouTube catalog. Update views. Add new videos. Never remove any.
-3. Refresh `feed.json` if the feed endpoint is not used.
-4. `node build.mjs`, commit "Weekly refresh <date>", push, deploy, confirm READY.
-5. Check `/api/stats` and `/api/feed`. Say in the report whether each one works.
-6. Report followers per platform (week over week), 30-day views, new videos, and the deploy status. Show drops honestly. Never round up.
+1. Sync `videos.json` from the YouTube catalog. Update views. Add new videos. Never remove any.
+2. Refresh `feed.json` if the feed endpoint is not used.
+3. `node build.mjs`, commit "Weekly refresh <date>", push, deploy, confirm READY.
+4. Check `/api/feed`. Say in the report whether it works.
+5. Report new videos and the deploy status. Show drops honestly. Never round up.
 
 ---
 
@@ -247,8 +238,8 @@ Weekly task (Mondays, about 6 AM Central):
 - [ ] `LICENSES.md` lists every font, icon and sound used, with a license that allows commercial use.
 - [ ] Footer and product pages say the site is not affiliated with any third-party brand, and link to a takedown contact (an email address Aaron provides).
 - [ ] Video titles that name third-party brands are listed in the report for Aaron's review.
-- [ ] Stat strip shows live numbers, or the baked-in ones if the key is missing.
-- [ ] `/api/stats` and `/api/feed` return JSON.
+- [ ] No public stats appear anywhere on the site.
+- [ ] `/api/feed` returns JSON.
 - [ ] Layout check at 360, 390, 430 and 768px. No horizontal scroll (`scrollWidth === innerWidth`). Tap targets at least 44px.
 - [ ] Share preview image (`og.jpg`, 1200×630) renders.
 - [ ] Vercel Analytics script returns 200 on the live domain.
