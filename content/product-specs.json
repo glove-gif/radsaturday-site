@@ -1,4 +1,228 @@
 {
-  "note": "Fill one entry per product from the Artist Shop product editor before any art is made. Values not yet recorded are null.",
-  "products": []
+  "_source": "Printful product file guidelines, read from printful.com on 2026-12-12. Print file format: PNG or JPEG, 150 DPI minimum, sRGB. Re-check if Printful changes a spec.",
+  "products": {
+    "tee-bella-3001": {
+      "printfulProductId": 71,
+      "model": "Bella + Canvas 3001 Unisex Staple T-Shirt",
+      "baseCostUsd": 11.92,
+      "sampleVariant": {
+        "id": 4017,
+        "name": "Black / M"
+      },
+      "placements": {
+        "front_XS_M": {
+          "maxPrintAreaIn": [
+            11.5,
+            13.8
+          ],
+          "printFileIn": [
+            11.5,
+            13.8
+          ]
+        },
+        "front_L_plus": {
+          "maxPrintAreaIn": [
+            15,
+            18
+          ],
+          "printFileIn": [
+            15,
+            18
+          ]
+        },
+        "back": {
+          "maxPrintAreaIn": [
+            12,
+            16
+          ],
+          "printFileIn": [
+            12,
+            16
+          ]
+        },
+        "outside_label": {
+          "maxPrintAreaIn": [
+            3,
+            3
+          ],
+          "printFileIn": [
+            3,
+            3
+          ]
+        },
+        "sleeve": {
+          "maxPrintAreaIn": [
+            4,
+            3.5
+          ],
+          "printFileIn": [
+            4,
+            3.5
+          ]
+        }
+      },
+      "technique": "DTG"
+    },
+    "hoodie-gildan-18500": {
+      "printfulProductId": 146,
+      "model": "Gildan 18500 Unisex Heavy Blend Hoodie",
+      "baseCostUsd": 22.63,
+      "sampleVariant": {
+        "id": 5531,
+        "name": "Black / M"
+      },
+      "placements": {
+        "front_S": {
+          "maxPrintAreaIn": [
+            11,
+            11
+          ],
+          "printFileIn": [
+            14,
+            14
+          ]
+        },
+        "front_M": {
+          "maxPrintAreaIn": [
+            11.5,
+            11.5
+          ],
+          "printFileIn": [
+            14,
+            14
+          ]
+        },
+        "front_L": {
+          "maxPrintAreaIn": [
+            12,
+            12
+          ],
+          "printFileIn": [
+            14,
+            14
+          ]
+        },
+        "front_XL": {
+          "maxPrintAreaIn": [
+            13,
+            13
+          ],
+          "printFileIn": [
+            14,
+            14
+          ]
+        },
+        "front_2XL_5XL": {
+          "maxPrintAreaIn": [
+            14,
+            14
+          ],
+          "printFileIn": [
+            14,
+            14
+          ]
+        },
+        "back": {
+          "maxPrintAreaIn": [
+            12,
+            16
+          ],
+          "printFileIn": [
+            12,
+            16
+          ]
+        },
+        "outside_label": {
+          "maxPrintAreaIn": [
+            3,
+            3
+          ],
+          "printFileIn": [
+            3,
+            3
+          ]
+        },
+        "sleeve": {
+          "maxPrintAreaIn": [
+            3,
+            12
+          ],
+          "printFileIn": [
+            3,
+            12
+          ]
+        }
+      },
+      "technique": "DTG"
+    },
+    "sticker-kisscut": {
+      "printfulProductId": 358,
+      "model": "Kiss-Cut Stickers",
+      "baseCostUsd": 2.34,
+      "variants": [
+        {
+          "id": 10163,
+          "name": "3x3 in",
+          "sizeIn": [
+            3,
+            3
+          ],
+          "printFileIn": [
+            3,
+            3
+          ]
+        },
+        {
+          "id": 10164,
+          "name": "4x4 in",
+          "sizeIn": [
+            4,
+            4
+          ],
+          "printFileIn": [
+            4,
+            4
+          ]
+        },
+        {
+          "id": 10165,
+          "name": "5.5x5.5 in",
+          "sizeIn": [
+            5.5,
+            5.5
+          ],
+          "printFileIn": [
+            5.5,
+            5.5
+          ]
+        },
+        {
+          "id": 16362,
+          "name": "3.75x15 in",
+          "sizeIn": [
+            3.75,
+            15
+          ],
+          "printFileIn": [
+            3.75,
+            15
+          ],
+          "baseCostUsd": 5.47
+        }
+      ],
+      "technique": "Digital printing (vinyl)"
+    },
+    "mug-white-glossy": {
+      "status": "NOT VERIFIED. Print area not yet read from Printful's editor. Fill in before any mug art is made.",
+      "model": "White Glossy Mug (Printful)",
+      "priceFromUsd": 6.07,
+      "placements": {}
+    },
+    "poster-enhanced-matte": {
+      "status": "NOT VERIFIED. Print area not yet read from Printful's editor. Fill in before any poster art is made.",
+      "model": "Enhanced Matte Paper Poster (Printful)",
+      "priceFromUsd": 5.5,
+      "placements": {}
+    }
+  }
 }
