@@ -174,12 +174,12 @@ const shopSection = (() => {
   const products = merch.items;
   const body = products.length
     ? `<div class="grid shop-grid">${products.map((p) => `
-      <article class="product ${p.status === "live" && p.shopUrl ? "" : "locked"}">
+      <article class="product ${p.status === "live" && (p.shopUrl || (p.priceCents && p.artChecked)) ? "" : "locked"}">
         <div class="pimg">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" alt="${esc(p.images[0].alt)}" width="${p.images[0].width}" height="${p.images[0].height}" loading="lazy" />` : `<span class="fph">★</span>`}</div>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb || "")}</p>
         <div class="pfoot"><strong>${esc(p.price || "")}</strong>
-          ${p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
+          ${p.status === "live" && p.priceCents && p.artChecked ? `<button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
         </div>
       </article>`).join("")}</div>`
     : `<div class="merch-soon"><span class="badge">${esc(merch.badge)}</span><p>${esc(home.shopEmpty)}</p>

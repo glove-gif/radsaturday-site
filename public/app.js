@@ -109,4 +109,23 @@
       })
       .catch(function () { /* keep the baked-in feed */ });
   }
+  // ---------- buy: start Stripe Checkout for one item ----------
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-buy]");
+    if (!btn) return;
+    var card = btn.closest(".product");
+    var err = card && card.querySelector(".buy-error");
+    btn.disabled = true;
+    if (err) err.hidden = true;
+    fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: btn.getAttribute("data-buy"), quantity: 1 }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.d.url) { window.location.href = res.d.url; return; }
+        throw new Error("unavailable");
+      })
+      .catch(function () {
+        btn.disabled = false;
+        if (err) { err.textContent = "Checkout is not open yet. Please try again soon."; err.hidden = false; }
+      });
+  });
 })();

@@ -143,7 +143,7 @@ Goal: visitors see the latest posts without leaving the site, and each card link
 1. Shows each product as a card with its own image, name, short line and price (from `content/merch.json`).
 2. Each card has a **Buy on Artist Shop** button. It opens the product's Artist Shop URL in a new tab.
 3. The **Shop the drop** button in the hero and nav links to the Artist Shop storefront URL (set in `settings.json` as `shopUrl`).
-4. No cart, checkout or payment code on this site. Do not build any.
+4. Checkout is allowed only as a Stripe Checkout session started by api/checkout.js, with prices read from content/merch.json on the server. Stripe and Printful accounts, keys and payout details are set by Aaron in Vercel and their dashboards, never in the repo or in chat. Orders are fulfilled by Printful on its free plan. The site stores no card data and runs no cart beyond one item per session. Artist Shops is no longer used for Rad Saturday products.
 
 If a product has no URL yet, show the card as **Coming soon** with a notify link, and keep the card visible so the grid does not shift.
 
