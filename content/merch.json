@@ -251,14 +251,23 @@
       "sku": "RS-D4-STK",
       "name": "Turn It Up sticker",
       "type": "sticker",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$3.50",
       "priceCents": 350,
       "blurb": "Original kiss-cut sticker of a boombox on a neon grid.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "sticker-kisscut",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-turn-it-up-square.png",
+          "alt": "Original boombox sticker reading Turn it up on a striped neon sun.",
+          "width": 1374,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulVariantId": 10163,
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-turn-it-up-square.png"
     },
     {
       "sku": "RS-D4-MUG",
