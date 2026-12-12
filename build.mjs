@@ -76,7 +76,7 @@ const nav = `
 <header class="nav" id="top">
   <a class="brand" href="#top" aria-label="${esc(settings.name)} home"><span class="logo">RAD<span>SATURDAY</span></span></a>
   <nav class="links" aria-label="Main">
-    <a href="#watch">Watch</a><a href="#shop">Shop</a><a href="#feed">Feed</a><a href="#numbers">Numbers</a><a href="#faq">FAQ</a>
+    <a href="#watch">Watch</a><a href="#shop">Shop</a><a href="#feed">Feed</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn-sm" href="${esc(settings.socials.youtube)}" target="_blank" rel="noopener">Subscribe</a>
 </header>`;
@@ -108,31 +108,23 @@ const hero = `
       <div class="now">
         <span class="now-label">NOW PLAYING</span>
         <strong>${esc(byId[home.heroVideo]?.title || "")}</strong>
-        <span class="now-views">${fmt(byId[home.heroVideo]?.views)} views</span>
       </div>
     </div>
   </div>
 </section>`;
 
-const statStrip = (() => {
-  const plats = stats.platforms;
-  // Follower counts are hidden on purpose for now (too low to show).
-  const tiles = [
-    { value: plats.find((p) => p.platform === "youtube")?.views || 0, label: "YouTube video views", live: "" },
-    { value: plats.find((p) => p.platform === "tiktok")?.views || 0, label: "TikTok views, last 30 days", live: "" },
-    { value: plats.find((p) => p.platform === "instagram")?.views || 0, label: "Instagram views, last 30 days", live: "" },
-  ];
-  return `
-<section class="stat-strip" aria-label="Key numbers">
-  ${tiles.map((t) => `<div class="stat"><strong data-count="${t.value}" ${t.live ? `data-live="${t.live}"` : ""}>${fmt(t.value)}</strong><span>${esc(t.label)}</span></div>`).join("")}
+const socialBar = `
+<section class="social-bar" aria-label="Follow Rad Saturday">
+  <p class="social-lede">Get the new stuff first:</p>
+  <div class="social-links">
+    ${[["youtube","YouTube","Subscribe"],["tiktok","TikTok","Follow"],["instagram","Instagram","Follow"],["facebook","Facebook","Follow"]].filter(([k]) => settings.socials[k]).map(([k,n,cta]) => `<a class="social-btn social-${k}" href="${esc(settings.socials[k])}" target="_blank" rel="noopener"><span class="plat-icon">${platformIcon[k] || "•"}</span><span>${cta} on ${n}</span></a>`).join("")}
+  </div>
 </section>`;
-})();
 
 const videoCard = (v, extra = "") => `
 <button class="vcard ${extra}" data-video="${esc(v.id)}" aria-label="Play ${esc(v.title)}">
   <span class="vthumb"><img src="${ytThumb(v.id)}" alt="" loading="lazy" width="480" height="360" /><span class="play-btn sm">▶</span></span>
   <span class="vtitle">${esc(v.title)}</span>
-  <span class="vmeta">${fmt(v.views)} views</span>
 </button>`;
 
 const mostWatched = `
@@ -140,23 +132,6 @@ const mostWatched = `
   <p class="eyebrow">${esc(home.sections.mostWatched.eyebrow)}</p>
   <h2>${esc(home.sections.mostWatched.heading)}</h2>
   <div class="row" role="list">${topVideos.slice(0, 8).map((v) => `<div role="listitem">${videoCard(v)}</div>`).join("")}</div>
-</section>`;
-
-const numbers = `
-<section class="section" id="numbers">
-  <p class="eyebrow">${esc(home.sections.numbers.eyebrow)}</p>
-  <h2>${esc(home.sections.numbers.heading)}</h2>
-  <p class="lede">${esc(home.sections.numbers.text)}</p>
-  <div class="plat-grid">
-    ${stats.platforms.map((p) => `
-    <article class="plat-card">
-      <header><span class="plat-icon">${platformIcon[p.platform] || "•"}</span><strong>${esc(p.name)}</strong></header>
-      ${spark(p.spark)}
-      <dl><div><dt>${esc(p.viewsLabel)}</dt><dd>${fmt(p.views)}</dd></div><div><dt>likes</dt><dd>${fmt(p.likes)}</dd></div><div><dt>comments</dt><dd>${fmt(p.comments)}</dd></div></dl>
-    </article>`).join("")}
-  </div>
-  <p class="updated" id="updated">Numbers as of ${esc(stats.updated)}. ${esc(stats.source)}</p>
-  <div class="hl-grid">${stats.highlights.map((h) => `<div class="hl"><strong>${esc(h.value)}</strong><span>${esc(h.label)}</span></div>`).join("")}</div>
 </section>`;
 
 const library = `
@@ -314,12 +289,11 @@ const html = `<!DOCTYPE html>
 ${nav}
 <main>
 ${hero}
-${statStrip}
+${socialBar}
 ${mostWatched}
 ${marquee}
 ${library}
 ${feedSection}
-${numbers}
 ${shopSection}
 ${follow}
 ${how}

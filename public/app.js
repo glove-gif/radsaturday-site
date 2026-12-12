@@ -1,4 +1,4 @@
-// Rad Saturday front end: video player, library filter, feed filter, live stats.
+// Rad Saturday front end: video player, library filter, feed filter, 
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,53 +85,6 @@
       });
     });
   });
-
-  // ---------- count-up numbers ----------
-  function countUp(el) {
-    var target = Number(el.getAttribute("data-count")) || 0;
-    if (reduce || !target) { el.textContent = target.toLocaleString("en-US"); return; }
-    var start = null, dur = 900;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); io.unobserve(en.target); } });
-    }, { threshold: 0.4 });
-    counters.forEach(function (c) { io.observe(c); });
-  } else {
-    counters.forEach(countUp);
-  }
-
-  // ---------- live stats: swap in numbers only when every platform came back ----------
-  function setLive(data) {
-    if (!data || !data.ok || !Array.isArray(data.platforms)) return;
-    var got = data.platforms.filter(function (p) { return p.ok; });
-    if (got.length !== data.platforms.length) return; // all or nothing
-    data.platforms.forEach(function (p) {
-      if (!p.followers) return; // a zero count is a bad read: keep the old number
-      document.querySelectorAll('[data-live-platform="' + p.platform + '"]').forEach(function (el) {
-        el.setAttribute("data-count", String(p.followers));
-        el.textContent = p.followers.toLocaleString("en-US");
-      });
-    });
-    var up = document.getElementById("updated");
-    if (up && data.asOf) up.textContent = "Live · updated " + new Date(data.asOf).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
-    var pill = document.getElementById("updated");
-    if (pill) pill.classList.add("live");
-  }
-  if (window.fetch) {
-    fetch("/api/stats", { headers: { accept: "application/json" } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(setLive)
-      .catch(function () { /* keep the baked-in numbers */ });
-  }
 
   // ---------- feed: fetch the live feed when the API is configured ----------
   var feedRow = document.getElementById("feedRow");

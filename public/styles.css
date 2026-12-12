@@ -202,3 +202,11 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   body::after{display:none}
 }
+
+/* Social connect bar */
+.social-bar{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.social-lede{margin:0;font-family:var(--display,inherit);letter-spacing:.04em}
+.social-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.social-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--card,#22103a);color:inherit;text-decoration:none;font-weight:600;box-shadow:4px 4px 0 var(--cyan,#00e5ff)}
+.social-btn:hover,.social-btn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink,#ff2d95)}
+.social-btn .plat-icon{display:inline-grid;place-items:center;width:24px;height:24px}
