@@ -42,6 +42,16 @@ for (const p of merch.items) {
       if (!existsSync(join(ROOT, "public", img.src))) errors.push(`merch.json: ${p.sku} image missing: ${img.src}`);
     }
     if (!(p.images || []).length) errors.push(`merch.json: ${p.sku} is artChecked but has no images`);
+    if (p.status === "live" && (p.sizes || []).length) {
+      if (!Number.isInteger(p.printfulProductId)) errors.push(`merch.json: ${p.sku} has sizes but no printfulProductId`);
+      if (!p.color) errors.push(`merch.json: ${p.sku} has sizes but no color`);
+      for (const sz of p.sizes) {
+        const f = (p.printfulFiles || []).find((x) => (x.sizes || []).includes(sz));
+        if (!f) { errors.push(`merch.json: ${p.sku} has no print file for size ${sz}`); continue; }
+        const local = f.url.replace(/^https:\/\/radsaturday\.com/, "");
+        if (local === f.url || !existsSync(join(ROOT, "public", local))) errors.push(`merch.json: ${p.sku} print file missing: ${f.url}`);
+      }
+    }
   }
 }
 if (errors.length) {
@@ -179,7 +189,7 @@ const shopSection = (() => {
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb || "")}</p>
         <div class="pfoot"><strong>${esc(p.price || "")}</strong>
-          ${p.status === "live" && p.priceCents && p.artChecked ? `<button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
+          ${p.status === "live" && p.priceCents && p.artChecked ? `${(p.sizes || []).length ? `<label class="size-pick"><span>Size</span><select data-size-for="${esc(p.sku)}">${p.sizes.map((s) => `<option value="${esc(s)}"${s === "M" ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>` : ""}<button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
         </div>
       </article>`).join("")}</div>`
     : `<div class="merch-soon"><span class="badge">${esc(merch.badge)}</span><p>${esc(home.shopEmpty)}</p>
@@ -196,7 +206,7 @@ const shopSection = (() => {
   <p class="lede small">${esc(merch.copy)}</p>
   ${body}
   <div class="cta-row">${shopBtn}</div>
-  <p class="fine">Orders are placed on the Artist Shop page. Rad Saturday is an independent creator and is not affiliated with any brand mentioned in its content.</p>
+  <p class="fine">Secure checkout through Stripe. Each order is printed and shipped by Printful (US addresses only for now). Rad Saturday is an independent creator and is not affiliated with any brand mentioned in its content.</p>
 </section>`;
 })();
 

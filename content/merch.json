@@ -1,6 +1,6 @@
 {
   "status": "coming-soon",
-  "badge": "Drop 01 in design",
+  "badge": "Drop 01 is open",
   "copy": "Original retro-inspired designs, made for grown-up 80s and 90s kids. No licensed characters, no logos from other brands.",
   "progress": {
     "show": false,
@@ -77,27 +77,88 @@
       "sku": "RS-D2-HOOD",
       "name": "Continue? I'm Not Done Yet hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Arcade-style hoodie with a blinking continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-continue.png",
+          "alt": "Original pixel-heart design reading Continue? I'm not done yet.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 146,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d2-hood.png"
+        }
+      ]
     },
     {
       "sku": "RS-D2-TEE",
       "name": "Continue? I'm Not Done Yet tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Arcade-style tee with a blinking continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-continue.png",
+          "alt": "Original pixel-heart design reading Continue? I'm not done yet.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 71,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d2-tee-sm.png"
+        },
+        {
+          "sizes": [
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d2-tee-lg.png"
+        }
+      ]
     },
     {
       "sku": "RS-D2-STK",
@@ -151,27 +212,88 @@
       "sku": "RS-D3-TEE",
       "name": "Rewind. Don't Ask. tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Original retro tee with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-rewind.png",
+          "alt": "Original VHS cassette design reading Rewind. Don't ask.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 71,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d3-tee-sm.png"
+        },
+        {
+          "sizes": [
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d3-tee-lg.png"
+        }
+      ]
     },
     {
       "sku": "RS-D3-HOOD",
       "name": "Rewind. Don't Ask. hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Warm hoodie with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-rewind.png",
+          "alt": "Original VHS cassette design reading Rewind. Don't ask.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 146,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d3-hood.png"
+        }
+      ]
     },
     {
       "sku": "RS-D3-STK",
@@ -225,27 +347,88 @@
       "sku": "RS-D4-TEE",
       "name": "Turn It Up tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-turn-it-up.png",
+          "alt": "Original boombox design reading Turn it up under a striped neon sun.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 71,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d4-tee-sm.png"
+        },
+        {
+          "sizes": [
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d4-tee-lg.png"
+        }
+      ]
     },
     {
       "sku": "RS-D4-HOOD",
       "name": "Turn It Up hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Warm hoodie with a boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-turn-it-up.png",
+          "alt": "Original boombox design reading Turn it up under a striped neon sun.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "color": "Black",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "printfulProductId": 146,
+      "printfulFiles": [
+        {
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "2XL"
+          ],
+          "url": "https://radsaturday.com/img/merch/print/rs-d4-hood.png"
+        }
+      ]
     },
     {
       "sku": "RS-D4-STK",

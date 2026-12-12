@@ -115,9 +115,11 @@
     if (!btn) return;
     var card = btn.closest(".product");
     var err = card && card.querySelector(".buy-error");
+    var pick = card && card.querySelector("select[data-size-for]");
+    var size = pick ? pick.value : undefined;
     btn.disabled = true;
     if (err) err.hidden = true;
-    fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: btn.getAttribute("data-buy"), quantity: 1 }) })
+    fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: btn.getAttribute("data-buy"), size: size, quantity: 1 }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (res.ok && res.d.url) { window.location.href = res.d.url; return; }

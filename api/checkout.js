@@ -41,6 +41,14 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Apparel needs a size from the product's own list; other items take none.
+  const sizes = Array.isArray(item.sizes) ? item.sizes : [];
+  const size = sizes.length ? String(body?.size || "") : "";
+  if (sizes.length && !sizes.includes(size)) {
+    res.status(400).json({ ok: false, error: "bad_size" });
+    return;
+  }
+
   const form = new URLSearchParams();
   form.append("mode", "payment");
   form.append("success_url", `${SITE}/?order=thanks`);
@@ -49,8 +57,9 @@ export default async function handler(req, res) {
   form.append("line_items[0][quantity]", String(qty));
   form.append("line_items[0][price_data][currency]", "usd");
   form.append("line_items[0][price_data][unit_amount]", String(item.priceCents));
-  form.append("line_items[0][price_data][product_data][name]", item.name);
+  form.append("line_items[0][price_data][product_data][name]", size ? `${item.name} (${size})` : item.name);
   form.append("metadata[sku]", item.sku);
+  if (size) form.append("metadata[size]", size);
   form.append("metadata[quantity]", String(qty));
 
   try {

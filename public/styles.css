@@ -137,6 +137,8 @@ p{margin:0}
 .pimg img{width:100%;height:100%;object-fit:contain}
 .product p{color:var(--mute);font-size:14px}
 .pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.size-pick{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.size-pick select{min-height:44px;padding:0 10px;border-radius:10px;background:var(--bg-2,#1e0f2e);color:var(--ink,#fff4e0);border:1px solid var(--line);font:inherit}
 .soon{font:700 12px var(--pixel);color:var(--sun);text-transform:uppercase}
 .merch-soon{background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px}
 .badge{justify-self:start;background:var(--pink);color:#fff;font:700 12px var(--pixel);padding:6px 10px;border-radius:6px;text-transform:uppercase}

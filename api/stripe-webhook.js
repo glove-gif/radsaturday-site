@@ -32,7 +32,28 @@ function loadMerch() {
   return JSON.parse(readFileSync(new URL("../content/merch.json", import.meta.url), "utf8")).items || [];
 }
 
+// For apparel: find the Printful variant for this product, color and size,
+// and the print file for that size. Stickers keep their fixed variant and file.
+export async function resolveLine(item, size, key) {
+  if (!Array.isArray(item.sizes) || !item.sizes.length) {
+    return { variant_id: item.printfulVariantId, url: item.printfulFileUrl };
+  }
+  if (!item.sizes.includes(size)) throw new Error("bad_size");
+  const file = (item.printfulFiles || []).find((f) => (f.sizes || []).includes(size));
+  if (!file) throw new Error("no_print_file");
+  const r = await fetch(`https://api.printful.com/products/${item.printfulProductId}`, {
+    headers: { Authorization: `Bearer ${key}` },
+  });
+  if (!r.ok) throw new Error(`printful catalog ${r.status}`);
+  const variants = (await r.json())?.result?.variants || [];
+  const norm = (v) => String(v || "").trim().toLowerCase();
+  const v = variants.find((x) => norm(x.size) === norm(size) && norm(x.color) === norm(item.color));
+  if (!v) throw new Error("no_variant");
+  return { variant_id: v.id, url: file.url };
+}
+
 async function placePrintfulOrder(session, item, key) {
+  const line = await resolveLine(item, session.metadata?.size, key);
   const addr = session.shipping_details?.address || {};
   const name = session.shipping_details?.name || session.customer_details?.name || "";
   const body = {
@@ -49,9 +70,9 @@ async function placePrintfulOrder(session, item, key) {
     },
     items: [
       {
-        variant_id: item.printfulVariantId,
+        variant_id: line.variant_id,
         quantity: Number(session.metadata?.quantity || 1),
-        files: [{ url: item.printfulFileUrl }],
+        files: [{ url: line.url }],
       },
     ],
   };
@@ -92,7 +113,10 @@ export default async function handler(req, res) {
   const session = event.data.object;
   const sku = session.metadata?.sku;
   const item = loadMerch().find((p) => p.sku === sku);
-  if (!item || !item.printfulVariantId || !item.printfulFileUrl) {
+  const wired = item && (Array.isArray(item.sizes) && item.sizes.length
+    ? Number.isInteger(item.printfulProductId) && item.color && (item.printfulFiles || []).length
+    : item.printfulVariantId && item.printfulFileUrl);
+  if (!wired) {
     // Paid, but this product is not wired to Printful yet. Return 500 so Stripe retries and we see it.
     res.status(500).json({ ok: false, error: "product_not_wired", sku });
     return;
