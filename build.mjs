@@ -198,7 +198,7 @@ const shopSection = (() => {
         <p>${esc(p.blurb || "")}</p>
         ${p.status === "live" && p.priceCents && p.artChecked && p.variants ? `<label class="size-pick">Size <select data-size>${p.variants.map((v) => `<option value="${esc(v.size)}">${esc(v.size)}${v.upchargeCents ? ` (+$${(v.upchargeCents/100).toFixed(2)})` : ""}</option>`).join("")}</select></label>` : ""}
         <div class="pfoot"><strong>${esc(p.price || "")}</strong>
-          ${p.status === "live" && p.priceCents && p.artChecked ? `<button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
+          ${p.status === "live" && p.priceCents && p.artChecked ? `<button class="btn btn-ghost btn-sm" data-view="${esc(p.sku)}" aria-haspopup="dialog">View</button><button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
         </div>
       </article>`).join("")}</div>`
     : `<div class="merch-soon"><span class="badge">${esc(merch.badge)}</span><p>${esc(home.shopEmpty)}</p>
@@ -268,6 +268,35 @@ const footer = `
   <p class="copy small">${esc(settings.notAffiliated)}</p>
 </footer>`;
 
+// Product view data: live, art-checked items only (same rule as the Buy button).
+const pdpItems = merch.items
+  .filter((p) => p.status === "live" && p.priceCents && p.artChecked && (p.images || []).length)
+  .map((p) => ({
+    sku: p.sku, name: p.name, blurb: p.blurb || "", price: p.price || "", priceCents: p.priceCents,
+    img: p.images[0], variants: (p.variants || []).map((v) => ({ size: v.size, upchargeCents: v.upchargeCents || 0 })),
+  }));
+const pdpData = JSON.stringify(pdpItems).replace(/</g, "\\u003c");
+
+const pdpDialog = `
+<dialog id="pdp" class="pdp" aria-label="Product">
+  <div class="player-bar"><span id="pdpTitle"></span><button class="x" id="pdpClose" aria-label="Close">✕</button></div>
+  <div class="pdp-body">
+    <figure class="pdp-art" id="pdpArt">
+      <img id="pdpImg" alt="" width="1" height="1" />
+      <figcaption class="small">Tap the art to zoom</figcaption>
+    </figure>
+    <div class="pdp-info">
+      <p id="pdpBlurb"></p>
+      <p class="pdp-price" id="pdpPrice"></p>
+      <fieldset class="sizes"><legend>Size</legend><div id="pdpSizes" class="size-row"></div></fieldset>
+      <button class="btn" id="pdpBuy" type="button">Buy</button>
+      <p class="buy-error" id="pdpErr" role="status" hidden></p>
+      <p class="fine">Printed on demand and shipped to you. Rad Saturday is not affiliated with any brand mentioned in its content.</p>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="pdp-data">${pdpData}</script>`;
+
 const player = `
 <dialog id="player" class="player" aria-label="Video player">
   <div class="player-bar"><span id="playerTitle"></span><button class="x" id="playerClose" aria-label="Close">✕</button></div>
@@ -321,6 +350,7 @@ ${finalCta}
 </main>
 ${footer}
 ${player}
+${pdpDialog}
 <script src="/data.js"></script>
 <script src="/app.js" defer></script>
 </body>

@@ -109,6 +109,85 @@
       })
       .catch(function () { /* keep the baked-in feed */ });
   }
+  // ---------- product view: art, zoom, sizes and buy ----------
+  var pdpEl = document.getElementById("pdp");
+  var pdpDataEl = document.getElementById("pdp-data");
+  var PDP = [];
+  try { PDP = pdpDataEl ? JSON.parse(pdpDataEl.textContent) : []; } catch (err) { PDP = []; }
+  var pdpSel = null; // currently shown product
+  function findPdp(sku) {
+    for (var i = 0; i < PDP.length; i++) { if (PDP[i].sku === sku) return PDP[i]; }
+    return null;
+  }
+  function money(cents) { return "$" + (cents / 100).toFixed(2); }
+  function openPdp(p) {
+    pdpSel = p;
+    var img = document.getElementById("pdpImg");
+    img.src = p.img.src; img.alt = p.img.alt || "";
+    img.width = p.img.width; img.height = p.img.height;
+    document.getElementById("pdpTitle").textContent = p.name;
+    document.getElementById("pdpBlurb").textContent = p.blurb;
+    document.getElementById("pdpPrice").textContent = p.price;
+    document.getElementById("pdpArt").classList.remove("zoomed");
+    var row = document.getElementById("pdpSizes");
+    row.innerHTML = "";
+    var sized = p.variants && p.variants.length > 0;
+    document.querySelector("#pdp .sizes").hidden = !sized;
+    if (sized) {
+      p.variants.forEach(function (v, i) {
+        var id = "pdp-size-" + i;
+        var input = document.createElement("input");
+        input.type = "radio"; input.name = "pdp-size"; input.id = id; input.value = v.size;
+        if (p.variants.length === 1) input.checked = true;
+        var label = document.createElement("label");
+        label.setAttribute("for", id);
+        label.appendChild(document.createTextNode(v.size));
+        var small = document.createElement("small");
+        small.textContent = money(p.priceCents + v.upchargeCents);
+        label.appendChild(small);
+        row.appendChild(input); row.appendChild(label);
+      });
+    }
+    document.getElementById("pdpErr").hidden = true;
+    document.getElementById("pdpBuy").disabled = false;
+    if (pdpEl.showModal) pdpEl.showModal(); else pdpEl.setAttribute("open", "");
+  }
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest && e.target.closest("[data-view]");
+    if (!v) return;
+    var p = findPdp(v.getAttribute("data-view"));
+    if (p) openPdp(p);
+  });
+  if (pdpEl) {
+    document.getElementById("pdpClose").addEventListener("click", function () {
+      if (pdpEl.close) pdpEl.close(); else pdpEl.removeAttribute("open");
+    });
+    document.getElementById("pdpArt").addEventListener("click", function () {
+      this.classList.toggle("zoomed");
+    });
+    document.getElementById("pdpBuy").addEventListener("click", function () {
+      if (!pdpSel) return;
+      var err = document.getElementById("pdpErr");
+      var checked = document.querySelector("#pdpSizes input:checked");
+      var size = checked ? checked.value : "";
+      if (pdpSel.variants && pdpSel.variants.length && !size) {
+        err.textContent = "Pick a size first."; err.hidden = false; return;
+      }
+      var btn = this;
+      btn.disabled = true; err.hidden = true;
+      fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sku: pdpSel.sku, size: size, quantity: 1 }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d.url) { window.location.href = res.d.url; return; }
+          throw new Error("unavailable");
+        })
+        .catch(function () {
+          btn.disabled = false;
+          err.textContent = "Checkout is not open yet. Please try again soon."; err.hidden = false;
+        });
+    });
+  }
+
   // ---------- buy: start Stripe Checkout for one item ----------
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest("[data-buy]");
