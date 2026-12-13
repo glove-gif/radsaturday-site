@@ -68,7 +68,10 @@ async function placePrintfulOrder(session, item, variant, key) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!r.ok) throw new Error(`printful ${r.status}`);
+  if (!r.ok) {
+    const detail = (await r.text()).slice(0, 500);
+    throw new Error(`printful ${r.status}: ${detail}`);
+  }
   return r.json();
 }
 
@@ -119,7 +122,9 @@ export default async function handler(req, res) {
   try {
     const order = await placePrintfulOrder(session, item, size ? variant : { variantId: item.printfulVariantId }, printKey);
     res.status(200).json({ ok: true, printfulOrderId: order?.result?.id || null });
-  } catch {
-    res.status(502).json({ ok: false, error: "printful_error" });
+  } catch (err) {
+    // Keep Printful's reason in the logs and in the Stripe delivery response so failures are visible.
+    console.error("printful_order_failed", err.message);
+    res.status(502).json({ ok: false, error: "printful_error", detail: String(err.message).slice(0, 500) });
   }
 }
