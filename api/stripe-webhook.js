@@ -53,7 +53,7 @@ async function placePrintfulOrder(session, item, variantId, key) {
         quantity: Number(session.metadata?.quantity || 1),
         files: [
           item.printfulPosition
-            ? { type: "front", url: item.printfulFileUrl, position: item.printfulPosition }
+            ? { type: item.printfulPlacement || "front", url: item.printfulFileUrl, position: item.printfulPosition }
             : { url: item.printfulFileUrl },
         ],
       },
