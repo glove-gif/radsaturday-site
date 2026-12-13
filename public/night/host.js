@@ -123,6 +123,8 @@
     const ids = shuffle(Object.keys(writes));
     matchups = [];
     for (let i = 0; i + 1 < ids.length; i += 2) matchups.push([ids[i], ids[i + 1]]);
+    // With an odd number of writers, the last one would never be voted on. Pair them with the first.
+    if (ids.length % 2 === 1 && ids.length > 1) matchups.push([ids[ids.length - 1], ids[0]]);
     if (!matchups.length) { if (ids.length === 1) addPoints(ids[0], 1); return setTimeout(nextMic, 2000); }
     runMatchup(0);
   }
