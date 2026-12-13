@@ -79,7 +79,8 @@
           "variantId": 12871,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D1-HOOD",
@@ -152,7 +153,8 @@
           "variantId": 5537,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D1-STK",
@@ -180,27 +182,77 @@
       "sku": "RS-D1-MUG",
       "name": "Saturday Mornings Only mug",
       "type": "mug",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$12.99",
       "priceCents": 1299,
       "blurb": "Morning coffee mug with the glowing TV and cereal bowl design.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "mug-white-glossy",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d1-mug.png",
+          "alt": "Original retro design: a glowing TV and a cereal bowl, reading Saturday Mornings Only.",
+          "width": 2700,
+          "height": 1050
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "11 oz",
+          "variantId": 1320,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-mug.png",
+      "printfulPosition": {
+        "area_width": 2700,
+        "area_height": 1050,
+        "width": 2700,
+        "height": 1050,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D1-POSTER",
       "name": "Saturday Mornings Only poster",
       "type": "poster",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$14.99",
       "priceCents": 1499,
       "blurb": "Wall poster of the glowing TV and cereal bowl design.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "poster-enhanced-matte",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d1-poster.png",
+          "alt": "Original retro design: a glowing TV and a cereal bowl, reading Saturday Mornings Only.",
+          "width": 2400,
+          "height": 3000
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "8x10",
+          "variantId": 4463,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-poster.png",
+      "printfulPosition": {
+        "area_width": 2400,
+        "area_height": 3000,
+        "width": 2400,
+        "height": 3000,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D2-HOOD",
@@ -273,7 +325,8 @@
           "variantId": 5537,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D2-TEE",
@@ -346,7 +399,8 @@
           "variantId": 12871,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D2-STK",
@@ -374,27 +428,77 @@
       "sku": "RS-D2-MUG",
       "name": "Continue? I'm Not Done Yet mug",
       "type": "mug",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$12.99",
       "priceCents": 1299,
       "blurb": "Arcade-style mug with a pixel heart and continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "mug-white-glossy",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-mug.png",
+          "alt": "Original retro design: a pixel heart with a Continue? prompt.",
+          "width": 2700,
+          "height": 1050
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "11 oz",
+          "variantId": 1320,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-mug.png",
+      "printfulPosition": {
+        "area_width": 2700,
+        "area_height": 1050,
+        "width": 2700,
+        "height": 1050,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D2-POSTER",
       "name": "Continue? I'm Not Done Yet poster",
       "type": "poster",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$14.99",
       "priceCents": 1499,
       "blurb": "Wall poster with a pixel heart and continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "poster-enhanced-matte",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-poster.png",
+          "alt": "Original retro design: a pixel heart with a Continue? prompt.",
+          "width": 2400,
+          "height": 3000
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "8x10",
+          "variantId": 4463,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-poster.png",
+      "printfulPosition": {
+        "area_width": 2400,
+        "area_height": 3000,
+        "width": 2400,
+        "height": 3000,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D3-TEE",
@@ -467,7 +571,8 @@
           "variantId": 12871,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D3-HOOD",
@@ -540,7 +645,8 @@
           "variantId": 5537,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D3-STK",
@@ -568,27 +674,77 @@
       "sku": "RS-D3-MUG",
       "name": "Rewind. Don't Ask. mug",
       "type": "mug",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$12.99",
       "priceCents": 1299,
       "blurb": "Mug with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "mug-white-glossy",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-mug.png",
+          "alt": "Original retro design: a pink and cyan VHS cassette.",
+          "width": 2700,
+          "height": 1050
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "11 oz",
+          "variantId": 1320,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-mug.png",
+      "printfulPosition": {
+        "area_width": 2700,
+        "area_height": 1050,
+        "width": 2700,
+        "height": 1050,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D3-POSTER",
       "name": "Rewind. Don't Ask. poster",
       "type": "poster",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$14.99",
       "priceCents": 1499,
       "blurb": "Wall poster with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "poster-enhanced-matte",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-poster.png",
+          "alt": "Original retro design: a pink and cyan VHS cassette.",
+          "width": 2400,
+          "height": 3000
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "8x10",
+          "variantId": 4463,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-poster.png",
+      "printfulPosition": {
+        "area_width": 2400,
+        "area_height": 3000,
+        "width": 2400,
+        "height": 3000,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D4-TEE",
@@ -661,7 +817,8 @@
           "variantId": 12871,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D4-HOOD",
@@ -734,7 +891,8 @@
           "variantId": 5537,
           "upchargeCents": 800
         }
-      ]
+      ],
+      "printfulPlacement": "front"
     },
     {
       "sku": "RS-D4-STK",
@@ -762,27 +920,77 @@
       "sku": "RS-D4-MUG",
       "name": "Turn It Up mug",
       "type": "mug",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$12.99",
       "priceCents": 1299,
       "blurb": "Mug with a boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "mug-white-glossy",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-mug.png",
+          "alt": "Original retro design: a boombox under a striped neon sun.",
+          "width": 2700,
+          "height": 1050
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "11 oz",
+          "variantId": 1320,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-mug.png",
+      "printfulPosition": {
+        "area_width": 2700,
+        "area_height": 1050,
+        "width": 2700,
+        "height": 1050,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     },
     {
       "sku": "RS-D4-POSTER",
       "name": "Turn It Up poster",
       "type": "poster",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$14.99",
       "priceCents": 1499,
       "blurb": "Wall poster with a boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "poster-enhanced-matte",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-poster.png",
+          "alt": "Original retro design: a boombox under a striped neon sun.",
+          "width": 2400,
+          "height": 3000
+        }
+      ],
+      "shopUrl": "",
+      "variants": [
+        {
+          "size": "8x10",
+          "variantId": 4463,
+          "upchargeCents": 0
+        }
+      ],
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-poster.png",
+      "printfulPosition": {
+        "area_width": 2400,
+        "area_height": 3000,
+        "width": 2400,
+        "height": 3000,
+        "top": 0,
+        "left": 0,
+        "limit_to_print_area": true
+      },
+      "printfulPlacement": "default"
     }
   ]
 }
