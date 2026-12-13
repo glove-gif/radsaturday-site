@@ -40,6 +40,11 @@
       "color": "Black",
       "variants": [
         {
+          "size": "XS",
+          "variantId": 9527,
+          "upchargeCents": 0
+        },
+        {
           "size": "S",
           "variantId": 4016,
           "upchargeCents": 0
@@ -80,7 +85,63 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "BELLA+CANVAS 3001 size chart (bellacanvas.com), inches, unisex fit",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Body length (back)",
+          "Chest"
+        ],
+        "rows": [
+          [
+            "XS",
+            "27",
+            "16 1/2"
+          ],
+          [
+            "S",
+            "28",
+            "18"
+          ],
+          [
+            "M",
+            "29",
+            "20"
+          ],
+          [
+            "L",
+            "30",
+            "22"
+          ],
+          [
+            "XL",
+            "31",
+            "24"
+          ],
+          [
+            "2XL",
+            "32",
+            "26"
+          ],
+          [
+            "3XL",
+            "33",
+            "28"
+          ],
+          [
+            "4XL",
+            "34",
+            "30"
+          ],
+          [
+            "5XL",
+            "35",
+            "32"
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D1-HOOD",
@@ -154,7 +215,67 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "Gildan 18500 measurements (Printful size guide, inches). 5XL not published.",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Length",
+          "Width",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "27",
+            "20",
+            "33 1/2"
+          ],
+          [
+            "M",
+            "28",
+            "22",
+            "34 1/2"
+          ],
+          [
+            "L",
+            "29",
+            "24",
+            "35 1/2"
+          ],
+          [
+            "XL",
+            "30",
+            "26",
+            "36 1/2"
+          ],
+          [
+            "2XL",
+            "31",
+            "28",
+            "37 1/2"
+          ],
+          [
+            "3XL",
+            "32",
+            "30",
+            "38 1/2"
+          ],
+          [
+            "4XL",
+            "33",
+            "32",
+            "39 1/2"
+          ],
+          [
+            "5XL",
+            "Not published",
+            "",
+            ""
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D1-STK",
@@ -366,7 +487,67 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "Gildan 18500 measurements (Printful size guide, inches). 5XL not published.",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Length",
+          "Width",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "27",
+            "20",
+            "33 1/2"
+          ],
+          [
+            "M",
+            "28",
+            "22",
+            "34 1/2"
+          ],
+          [
+            "L",
+            "29",
+            "24",
+            "35 1/2"
+          ],
+          [
+            "XL",
+            "30",
+            "26",
+            "36 1/2"
+          ],
+          [
+            "2XL",
+            "31",
+            "28",
+            "37 1/2"
+          ],
+          [
+            "3XL",
+            "32",
+            "30",
+            "38 1/2"
+          ],
+          [
+            "4XL",
+            "33",
+            "32",
+            "39 1/2"
+          ],
+          [
+            "5XL",
+            "Not published",
+            "",
+            ""
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D2-TEE",
@@ -399,6 +580,11 @@
       },
       "color": "Black",
       "variants": [
+        {
+          "size": "XS",
+          "variantId": 9527,
+          "upchargeCents": 0
+        },
         {
           "size": "S",
           "variantId": 4016,
@@ -440,7 +626,63 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "BELLA+CANVAS 3001 size chart (bellacanvas.com), inches, unisex fit",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Body length (back)",
+          "Chest"
+        ],
+        "rows": [
+          [
+            "XS",
+            "27",
+            "16 1/2"
+          ],
+          [
+            "S",
+            "28",
+            "18"
+          ],
+          [
+            "M",
+            "29",
+            "20"
+          ],
+          [
+            "L",
+            "30",
+            "22"
+          ],
+          [
+            "XL",
+            "31",
+            "24"
+          ],
+          [
+            "2XL",
+            "32",
+            "26"
+          ],
+          [
+            "3XL",
+            "33",
+            "28"
+          ],
+          [
+            "4XL",
+            "34",
+            "30"
+          ],
+          [
+            "5XL",
+            "35",
+            "32"
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D2-STK",
@@ -612,6 +854,11 @@
       "color": "Black",
       "variants": [
         {
+          "size": "XS",
+          "variantId": 9527,
+          "upchargeCents": 0
+        },
+        {
           "size": "S",
           "variantId": 4016,
           "upchargeCents": 0
@@ -652,7 +899,63 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "BELLA+CANVAS 3001 size chart (bellacanvas.com), inches, unisex fit",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Body length (back)",
+          "Chest"
+        ],
+        "rows": [
+          [
+            "XS",
+            "27",
+            "16 1/2"
+          ],
+          [
+            "S",
+            "28",
+            "18"
+          ],
+          [
+            "M",
+            "29",
+            "20"
+          ],
+          [
+            "L",
+            "30",
+            "22"
+          ],
+          [
+            "XL",
+            "31",
+            "24"
+          ],
+          [
+            "2XL",
+            "32",
+            "26"
+          ],
+          [
+            "3XL",
+            "33",
+            "28"
+          ],
+          [
+            "4XL",
+            "34",
+            "30"
+          ],
+          [
+            "5XL",
+            "35",
+            "32"
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D3-HOOD",
@@ -726,7 +1029,67 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "Gildan 18500 measurements (Printful size guide, inches). 5XL not published.",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Length",
+          "Width",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "27",
+            "20",
+            "33 1/2"
+          ],
+          [
+            "M",
+            "28",
+            "22",
+            "34 1/2"
+          ],
+          [
+            "L",
+            "29",
+            "24",
+            "35 1/2"
+          ],
+          [
+            "XL",
+            "30",
+            "26",
+            "36 1/2"
+          ],
+          [
+            "2XL",
+            "31",
+            "28",
+            "37 1/2"
+          ],
+          [
+            "3XL",
+            "32",
+            "30",
+            "38 1/2"
+          ],
+          [
+            "4XL",
+            "33",
+            "32",
+            "39 1/2"
+          ],
+          [
+            "5XL",
+            "Not published",
+            "",
+            ""
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D3-STK",
@@ -898,6 +1261,11 @@
       "color": "Black",
       "variants": [
         {
+          "size": "XS",
+          "variantId": 9527,
+          "upchargeCents": 0
+        },
+        {
           "size": "S",
           "variantId": 4016,
           "upchargeCents": 0
@@ -938,7 +1306,63 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "BELLA+CANVAS 3001 size chart (bellacanvas.com), inches, unisex fit",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Body length (back)",
+          "Chest"
+        ],
+        "rows": [
+          [
+            "XS",
+            "27",
+            "16 1/2"
+          ],
+          [
+            "S",
+            "28",
+            "18"
+          ],
+          [
+            "M",
+            "29",
+            "20"
+          ],
+          [
+            "L",
+            "30",
+            "22"
+          ],
+          [
+            "XL",
+            "31",
+            "24"
+          ],
+          [
+            "2XL",
+            "32",
+            "26"
+          ],
+          [
+            "3XL",
+            "33",
+            "28"
+          ],
+          [
+            "4XL",
+            "34",
+            "30"
+          ],
+          [
+            "5XL",
+            "35",
+            "32"
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D4-HOOD",
@@ -1012,7 +1436,67 @@
           "upchargeCents": 800
         }
       ],
-      "printfulPlacement": "front"
+      "printfulPlacement": "front",
+      "sizeChart": {
+        "source": "Gildan 18500 measurements (Printful size guide, inches). 5XL not published.",
+        "unit": "in",
+        "columns": [
+          "Size",
+          "Length",
+          "Width",
+          "Sleeve length"
+        ],
+        "rows": [
+          [
+            "S",
+            "27",
+            "20",
+            "33 1/2"
+          ],
+          [
+            "M",
+            "28",
+            "22",
+            "34 1/2"
+          ],
+          [
+            "L",
+            "29",
+            "24",
+            "35 1/2"
+          ],
+          [
+            "XL",
+            "30",
+            "26",
+            "36 1/2"
+          ],
+          [
+            "2XL",
+            "31",
+            "28",
+            "37 1/2"
+          ],
+          [
+            "3XL",
+            "32",
+            "30",
+            "38 1/2"
+          ],
+          [
+            "4XL",
+            "33",
+            "32",
+            "39 1/2"
+          ],
+          [
+            "5XL",
+            "Not published",
+            "",
+            ""
+          ]
+        ]
+      }
     },
     {
       "sku": "RS-D4-STK",

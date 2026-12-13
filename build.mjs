@@ -274,6 +274,7 @@ const pdpItems = merch.items
   .map((p) => ({
     sku: p.sku, name: p.name, blurb: p.blurb || "", price: p.price || "", priceCents: p.priceCents,
     img: p.images[0], variants: (p.variants || []).map((v) => ({ size: v.size, upchargeCents: v.upchargeCents || 0 })),
+    sizeChart: p.sizeChart || null,
   }));
 const pdpData = JSON.stringify(pdpItems).replace(/</g, "\\u003c");
 
@@ -289,6 +290,7 @@ const pdpDialog = `
       <p id="pdpBlurb"></p>
       <p class="pdp-price" id="pdpPrice"></p>
       <fieldset class="sizes"><legend>Size</legend><div id="pdpSizes" class="size-row"></div></fieldset>
+      <div class="pdp-chart" id="pdpChart" hidden></div>
       <button class="btn" id="pdpBuy" type="button">Buy</button>
       <p class="buy-error" id="pdpErr" role="status" hidden></p>
       <p class="fine">Printed on demand and shipped to you. Rad Saturday is not affiliated with any brand mentioned in its content.</p>
