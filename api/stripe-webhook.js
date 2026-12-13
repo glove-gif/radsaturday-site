@@ -32,7 +32,7 @@ function loadMerch() {
   return JSON.parse(readFileSync(new URL("../content/merch.json", import.meta.url), "utf8")).items || [];
 }
 
-async function placePrintfulOrder(session, item, key) {
+async function placePrintfulOrder(session, item, variantId, key) {
   const addr = session.shipping_details?.address || {};
   const name = session.shipping_details?.name || session.customer_details?.name || "";
   const body = {
@@ -49,9 +49,13 @@ async function placePrintfulOrder(session, item, key) {
     },
     items: [
       {
-        variant_id: item.printfulVariantId,
+        variant_id: variantId,
         quantity: Number(session.metadata?.quantity || 1),
-        files: [{ url: item.printfulFileUrl }],
+        files: [
+          item.printfulPosition
+            ? { type: "front", url: item.printfulFileUrl, position: item.printfulPosition }
+            : { url: item.printfulFileUrl },
+        ],
       },
     ],
   };
@@ -92,14 +96,18 @@ export default async function handler(req, res) {
   const session = event.data.object;
   const sku = session.metadata?.sku;
   const item = loadMerch().find((p) => p.sku === sku);
-  if (!item || !item.printfulVariantId || !item.printfulFileUrl) {
+  // Sized items map the chosen size to its Printful variant; other items use their single variant.
+  const size = session.metadata?.size || "";
+  const variant = size ? (item?.variants || []).find((v) => v.size === size) : null;
+  const variantId = size ? variant?.variantId : item?.printfulVariantId;
+  if (!item || !variantId || !item.printfulFileUrl) {
     // Paid, but this product is not wired to Printful yet. Return 500 so Stripe retries and we see it.
-    res.status(500).json({ ok: false, error: "product_not_wired", sku });
+    res.status(500).json({ ok: false, error: "product_not_wired", sku, size });
     return;
   }
 
   try {
-    const order = await placePrintfulOrder(session, item, printKey);
+    const order = await placePrintfulOrder(session, item, variantId, printKey);
     res.status(200).json({ ok: true, printfulOrderId: order?.result?.id || null });
   } catch {
     res.status(502).json({ ok: false, error: "printful_error" });

@@ -12,27 +12,147 @@
       "sku": "RS-D1-TEE",
       "name": "Saturday Mornings Only tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Original retro tee. Cereal bowl, glowing TV and a whole Saturday.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d1-saturday-mornings.png",
+          "alt": "Original retro design: a glowing TV and a cereal bowl, reading Saturday Mornings Only.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-saturday-mornings.png",
+      "printfulPosition": {
+        "area_width": 1725,
+        "area_height": 2070,
+        "width": 1145,
+        "height": 1374,
+        "top": 348,
+        "left": 290,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 4016,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 4017,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 4018,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 4019,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 4020,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5295,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5310,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 12871,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D1-HOOD",
       "name": "Saturday Mornings Only hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Warm hoodie with the glowing TV and cereal bowl design.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d1-saturday-mornings.png",
+          "alt": "Original retro design: a glowing TV and a cereal bowl, reading Saturday Mornings Only.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-saturday-mornings.png",
+      "printfulPosition": {
+        "area_width": 1650,
+        "area_height": 1650,
+        "width": 1145,
+        "height": 1374,
+        "top": 138,
+        "left": 252,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 5530,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 5531,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 5532,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 5533,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 5534,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5535,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5536,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 5537,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D1-STK",
@@ -86,27 +206,147 @@
       "sku": "RS-D2-HOOD",
       "name": "Continue? I'm Not Done Yet hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Arcade-style hoodie with a blinking continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-continue.png",
+          "alt": "Original retro design: a pixel heart with a Continue? prompt.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-continue.png",
+      "printfulPosition": {
+        "area_width": 1650,
+        "area_height": 1650,
+        "width": 1254,
+        "height": 1254,
+        "top": 198,
+        "left": 198,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 5530,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 5531,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 5532,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 5533,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 5534,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5535,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5536,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 5537,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D2-TEE",
       "name": "Continue? I'm Not Done Yet tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Arcade-style tee with a blinking continue prompt.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d2-continue.png",
+          "alt": "Original retro design: a pixel heart with a Continue? prompt.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-continue.png",
+      "printfulPosition": {
+        "area_width": 1725,
+        "area_height": 2070,
+        "width": 1254,
+        "height": 1254,
+        "top": 408,
+        "left": 235,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 4016,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 4017,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 4018,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 4019,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 4020,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5295,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5310,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 12871,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D2-STK",
@@ -160,27 +400,147 @@
       "sku": "RS-D3-TEE",
       "name": "Rewind. Don't Ask. tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Original retro tee with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-rewind.png",
+          "alt": "Original retro design: a pink and cyan VHS cassette.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-rewind.png",
+      "printfulPosition": {
+        "area_width": 1725,
+        "area_height": 2070,
+        "width": 1254,
+        "height": 1254,
+        "top": 408,
+        "left": 235,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 4016,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 4017,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 4018,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 4019,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 4020,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5295,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5310,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 12871,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D3-HOOD",
       "name": "Rewind. Don't Ask. hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Warm hoodie with a pink and cyan VHS cassette.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d3-rewind.png",
+          "alt": "Original retro design: a pink and cyan VHS cassette.",
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-rewind.png",
+      "printfulPosition": {
+        "area_width": 1650,
+        "area_height": 1650,
+        "width": 1254,
+        "height": 1254,
+        "top": 198,
+        "left": 198,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 5530,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 5531,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 5532,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 5533,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 5534,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5535,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5536,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 5537,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D3-STK",
@@ -234,27 +594,147 @@
       "sku": "RS-D4-TEE",
       "name": "Turn It Up tee",
       "type": "tee",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$18.99",
       "priceCents": 1899,
       "blurb": "Boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "tee-bella-3001",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-turn-it-up.png",
+          "alt": "Original retro design: a boombox under a striped neon sun.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-turn-it-up.png",
+      "printfulPosition": {
+        "area_width": 1725,
+        "area_height": 2070,
+        "width": 1145,
+        "height": 1374,
+        "top": 348,
+        "left": 290,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 4016,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 4017,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 4018,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 4019,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 4020,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5295,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5310,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 12871,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D4-HOOD",
       "name": "Turn It Up hoodie",
       "type": "hoodie",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$32.99",
       "priceCents": 3299,
       "blurb": "Warm hoodie with a boombox under a striped neon sun.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "hoodie-gildan-18500",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d4-turn-it-up.png",
+          "alt": "Original retro design: a boombox under a striped neon sun.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-turn-it-up.png",
+      "printfulPosition": {
+        "area_width": 1650,
+        "area_height": 1650,
+        "width": 1145,
+        "height": 1374,
+        "top": 138,
+        "left": 252,
+        "limit_to_print_area": true
+      },
+      "color": "Black",
+      "variants": [
+        {
+          "size": "S",
+          "variantId": 5530,
+          "upchargeCents": 0
+        },
+        {
+          "size": "M",
+          "variantId": 5531,
+          "upchargeCents": 0
+        },
+        {
+          "size": "L",
+          "variantId": 5532,
+          "upchargeCents": 0
+        },
+        {
+          "size": "XL",
+          "variantId": 5533,
+          "upchargeCents": 0
+        },
+        {
+          "size": "2XL",
+          "variantId": 5534,
+          "upchargeCents": 200
+        },
+        {
+          "size": "3XL",
+          "variantId": 5535,
+          "upchargeCents": 400
+        },
+        {
+          "size": "4XL",
+          "variantId": 5536,
+          "upchargeCents": 600
+        },
+        {
+          "size": "5XL",
+          "variantId": 5537,
+          "upchargeCents": 800
+        }
+      ]
     },
     {
       "sku": "RS-D4-STK",

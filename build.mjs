@@ -43,6 +43,24 @@ for (const p of merch.items) {
     }
     if (!(p.images || []).length) errors.push(`merch.json: ${p.sku} is artChecked but has no images`);
   }
+  if (p.variants !== undefined) {
+    const seen = new Set();
+    if (!Array.isArray(p.variants) || !p.variants.length) errors.push(`merch.json: ${p.sku} variants must be a non-empty list`);
+    else for (const v of p.variants) {
+      if (!v.size || seen.has(v.size)) errors.push(`merch.json: ${p.sku} variant size missing or repeated: ${v.size}`);
+      if (!Number.isInteger(v.variantId)) errors.push(`merch.json: ${p.sku} variant ${v.size} needs an integer variantId`);
+      if (!Number.isInteger(v.upchargeCents) || v.upchargeCents < 0) errors.push(`merch.json: ${p.sku} variant ${v.size} needs upchargeCents of 0 or more`);
+      seen.add(v.size);
+    }
+  }
+  if (p.printfulPosition !== undefined) {
+    const pos = p.printfulPosition;
+    if (!(pos.width > 0 && pos.height > 0 && pos.width <= pos.area_width && pos.height <= pos.area_height))
+      errors.push(`merch.json: ${p.sku} printfulPosition must fit inside its print area`);
+    const img = (p.images || [])[0];
+    // Printful positions are pixels at 150 DPI, so the art prints at >= 150 DPI only if it is at least as wide as the placement.
+    if (img && pos.width > img.width) errors.push(`merch.json: ${p.sku} placed wider than its source art (would print below 150 DPI)`);
+  }
 }
 if (errors.length) {
   console.error("\n✖ Build stopped. Fix these and rebuild:\n");
@@ -178,6 +196,7 @@ const shopSection = (() => {
         <div class="pimg">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" alt="${esc(p.images[0].alt)}" width="${p.images[0].width}" height="${p.images[0].height}" loading="lazy" />` : `<span class="fph">★</span>`}</div>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb || "")}</p>
+        ${p.status === "live" && p.priceCents && p.artChecked && p.variants ? `<label class="size-pick">Size <select data-size>${p.variants.map((v) => `<option value="${esc(v.size)}">${esc(v.size)}${v.upchargeCents ? ` (+$${(v.upchargeCents/100).toFixed(2)})` : ""}</option>`).join("")}</select></label>` : ""}
         <div class="pfoot"><strong>${esc(p.price || "")}</strong>
           ${p.status === "live" && p.priceCents && p.artChecked ? `<button class="btn btn-sm" data-buy="${esc(p.sku)}">Buy · ${(p.priceCents/100).toFixed(2)}</button><p class="buy-error" role="status" hidden></p>` : p.status === "live" && p.shopUrl ? `<a class="btn btn-sm" href="${esc(p.shopUrl)}" target="_blank" rel="noopener">Buy on Artist Shop</a>` : `<span class="soon">Coming soon</span>`}
         </div>
