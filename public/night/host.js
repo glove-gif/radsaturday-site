@@ -186,7 +186,7 @@
     });
     setState({ phase: "reveal", prompt: f.fact, truth: f.truth });
     broadcastScores();
-    setStage('<p class="kicker">Odd One Out · the truth</p><h2>' + esc(f.fact.replace("____", "<u>" + f.truth + "</u>")) + "</h2>");
+    setStage('<p class="kicker">Odd One Out · the truth</p><h2>' + esc(f.fact).replace("____", "<u>" + esc(f.truth) + "</u>") + "</h2>");
     startClock(7, nextOdd);
   }
 
