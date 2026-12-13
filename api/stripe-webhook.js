@@ -32,7 +32,9 @@ function loadMerch() {
   return JSON.parse(readFileSync(new URL("../content/merch.json", import.meta.url), "utf8")).items || [];
 }
 
-async function placePrintfulOrder(session, item, variantId, key) {
+async function placePrintfulOrder(session, item, variant, key) {
+  // A variant can carry its own print file (mug sizes differ); otherwise the product's file is used.
+  const spec = variant?.printfulFileUrl ? variant : item;
   const addr = session.shipping_details?.address || {};
   const name = session.shipping_details?.name || session.customer_details?.name || "";
   const body = {
@@ -49,12 +51,12 @@ async function placePrintfulOrder(session, item, variantId, key) {
     },
     items: [
       {
-        variant_id: variantId,
+        variant_id: variant.variantId || item.printfulVariantId,
         quantity: Number(session.metadata?.quantity || 1),
         files: [
-          item.printfulPosition
-            ? { type: item.printfulPlacement || "front", url: item.printfulFileUrl, position: item.printfulPosition }
-            : { url: item.printfulFileUrl },
+          spec.printfulPosition
+            ? { type: item.printfulPlacement || "front", url: spec.printfulFileUrl, position: spec.printfulPosition }
+            : { url: spec.printfulFileUrl },
         ],
       },
     ],
@@ -100,14 +102,15 @@ export default async function handler(req, res) {
   const size = session.metadata?.size || "";
   const variant = size ? (item?.variants || []).find((v) => v.size === size) : null;
   const variantId = size ? variant?.variantId : item?.printfulVariantId;
-  if (!item || !variantId || !item.printfulFileUrl) {
+  const fileOk = (variant && variant.printfulFileUrl) || (item && item.printfulFileUrl);
+  if (!item || !variantId || !fileOk) {
     // Paid, but this product is not wired to Printful yet. Return 500 so Stripe retries and we see it.
     res.status(500).json({ ok: false, error: "product_not_wired", sku, size });
     return;
   }
 
   try {
-    const order = await placePrintfulOrder(session, item, variantId, printKey);
+    const order = await placePrintfulOrder(session, item, size ? variant : { variantId: item.printfulVariantId }, printKey);
     res.status(200).json({ ok: true, printfulOrderId: order?.result?.id || null });
   } catch {
     res.status(502).json({ ok: false, error: "printful_error" });
