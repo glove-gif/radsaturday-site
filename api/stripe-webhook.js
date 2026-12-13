@@ -90,6 +90,11 @@ export default async function handler(req, res) {
   }
 
   const event = JSON.parse(raw.toString("utf8"));
+  // Test-mode events (sandbox checkouts) must never create real Printful orders.
+  if (event.livemode === false) {
+    res.status(200).json({ ok: true, ignored: "test_mode" });
+    return;
+  }
   if (event.type !== "checkout.session.completed") {
     res.status(200).json({ ok: true, ignored: event.type });
     return;
