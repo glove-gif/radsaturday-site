@@ -66,6 +66,7 @@
 
   function startGame(kind) {
     if (players.length < 2) { $("warn").textContent = "Need at least 2 phones to start."; return; }
+    clearTimer();
     game = kind; round = 0; players.forEach((p) => (p.score = 0));
     if (kind === "trivia") { deck = shuffle(C.trivia).slice(0, 10); total = deck.length; nextTrivia(); }
     if (kind === "mic") { deck = shuffle(C.mic).slice(0, 4); total = deck.length; nextMic(); }
@@ -224,6 +225,7 @@
     x.stroke();
   }
 
+  let finishToken = 0;
   function finish() {
     clearTimer();
     setState({ phase: "scores" });
@@ -231,7 +233,8 @@
     const sorted = players.slice().sort((a, b) => b.score - a.score);
     setStage('<p class="kicker">Night points</p><ol class="choices">' + sorted.map((p) => "<li>" + esc(p.name) + " <b>" + p.score + "</b></li>").join("") + "</ol>");
     game = null; round = 0;
-    setTimeout(() => { phase = "lobby"; setState({ phase: "lobby" }); render(); }, 15000);
+    const done = ++finishToken;
+    setTimeout(() => { if (done === finishToken && phase === "scores") { phase = "lobby"; setState({ phase: "lobby" }); render(); } }, 15000);
   }
 
   // ---- messages from phones ----------------------------------------------------------
