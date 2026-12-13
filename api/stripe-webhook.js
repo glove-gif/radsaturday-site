@@ -35,8 +35,10 @@ function loadMerch() {
 async function placePrintfulOrder(session, item, variant, key) {
   // A variant can carry its own print file (mug sizes differ); otherwise the product's file is used.
   const spec = variant?.printfulFileUrl ? variant : item;
-  const addr = session.shipping_details?.address || {};
-  const name = session.shipping_details?.name || session.customer_details?.name || "";
+  // Newer Stripe API versions moved shipping under collected_information; read both.
+  const shipping = session.collected_information?.shipping_details || session.shipping_details || {};
+  const addr = shipping.address || session.customer_details?.address || {};
+  const name = shipping.name || session.customer_details?.name || "";
   const body = {
     // Submit paid orders for fulfilment straight away (skip Printful's draft phase).
     confirm: true,
