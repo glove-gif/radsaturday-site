@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join Game Night · Rad Saturday</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/night/night.css">
+  <style>
+    .phone { max-width: 460px; margin: 0 auto; padding: 18px 16px 40px; }
+    .phone label { display: block; margin: 12px 0 4px; font-weight: 700; }
+    .phone input, .phone textarea { width: 100%; font: inherit; font-size: 20px; padding: 12px; border-radius: 10px; border: 3px solid var(--pink); background: var(--bg); color: var(--ink); }
+    .phone .join { width: 100%; margin-top: 14px; }
+    .answers { display: grid; gap: 12px; margin-top: 16px; }
+    .answers .pick { width: 100%; text-align: left; font-size: 18px; min-height: 60px; }
+    .answers .pick.chosen { outline: 4px solid var(--sun); }
+    .answers .pick:disabled { opacity: .55; }
+    .prompt { font-size: 24px; font-weight: 800; margin: 12px 0; }
+    .kicker { font-family: "Press Start 2P", monospace; font-size: 12px; color: var(--cyan); }
+    .score { color: var(--sun); font-weight: 700; }
+    .small { opacity: .75; font-size: 14px; }
+    .big { font-size: 26px; font-weight: 800; text-align: center; margin-top: 36px; }
+    .err { color: var(--sun); min-height: 1.4em; }
+    form.inline { display: flex; gap: 8px; margin-top: 12px; }
+    form.inline input { flex: 1; }
+    form.inline button { min-height: 52px; }
+    #pad { width: 100%; height: auto; aspect-ratio: 3 / 2; border: 3px solid var(--cyan); border-radius: 12px; background: #0b0512; margin-top: 12px; }
+    #writeForm button, #guessForm button { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <h1>Game Night</h1>
+    <form id="joinForm">
+      <label for="code">Room code</label>
+      <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" required>
+      <label for="name">Your name (20 letters max)</label>
+      <input id="name" maxlength="20" autocomplete="off" required>
+      <button class="join" type="submit">Join</button>
+      <p class="err" id="err"></p>
+    </form>
+    <div id="screen"></div>
+  </main>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/night/config.js"></script>
+  <script src="/night/night.js"></script>
+  <script src="/night/play.js"></script>
+</body>
+</html>

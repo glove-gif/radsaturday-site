@@ -1,0 +1,33 @@
+/* Game Night screens. Palette matches the Rad Saturday site. */
+:root { --bg:#14081f; --card:#22103a; --ink:#fff4e0; --pink:#ff2d95; --cyan:#00e5ff; --sun:#ffd23f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Outfit", system-ui, sans-serif; }
+body { min-height: 100vh; }
+.tvbar { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 10px 20px; background: var(--card); font-size: 14px; }
+.logo { font-weight: 800; letter-spacing: .08em; color: var(--sun); }
+.status { opacity: .8; }
+.lobby { text-align: center; padding: 24px 16px; }
+.joinurl { color: var(--cyan); word-break: break-all; }
+.code { font-family: "Press Start 2P", monospace; font-size: clamp(36px, 9vw, 96px); letter-spacing: .15em; color: var(--sun); margin: 12px 0; }
+.roster { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
+.roster li { background: var(--card); border: 3px solid var(--pink); box-shadow: 4px 4px 0 var(--cyan); padding: 8px 14px; border-radius: 10px; font-weight: 700; }
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 900px; margin: 16px auto; }
+button { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 16px 18px; background: linear-gradient(100deg, var(--pink), var(--sun)); color: var(--bg); box-shadow: 4px 4px 0 var(--cyan); cursor: pointer; min-height: 52px; }
+.warn { color: var(--sun); min-height: 1.4em; }
+.stage { padding: 24px; text-align: center; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.stage h2 { font-size: clamp(28px, 5vw, 56px); margin: 12px 0 20px; max-width: 1000px; }
+.kicker { font-family: "Press Start 2P", monospace; font-size: 14px; color: var(--cyan); }
+.vs { font-family: "Press Start 2P", monospace; color: var(--pink); }
+.choices { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(1000px, 100%); font-size: clamp(20px, 3vw, 34px); }
+.choices li { background: var(--card); border: 3px solid var(--pink); border-radius: 12px; padding: 14px; }
+.choices li.right { border-color: var(--sun); background: #3a2a0a; }
+canvas { background: #0b0512; border: 3px solid var(--cyan); border-radius: 12px; width: min(960px, 100%); height: auto; aspect-ratio: 16 / 9; }
+.controls { display: flex; gap: 12px; justify-content: center; padding: 12px; }
+.controls button { min-height: 44px; font-size: 14px; }
+[hidden] { display: none !important; }
+
+/* Purchase gate on the TV lobby */
+.gate { margin: 1rem auto; max-width: 36rem; text-align: center; }
+.gate input { font: inherit; padding: .5rem .75rem; width: 16rem; border-radius: 8px; border: 2px solid var(--pink); background: var(--card); color: var(--ink); }
+.gate button, .gate input + button { margin: .25rem; }
+.gateok { color: var(--cyan); font-weight: 600; }
