@@ -21,15 +21,27 @@ if (!KEY) {
 const doc = JSON.parse(fs.readFileSync(path.join(root, "content", "merch.json"), "utf8"));
 const items = (doc.items || doc).filter((p) => (p.type === "tee" || p.type === "hoodie") && p.status === "live" && p.artChecked && p.color === "Black");
 
-async function pf(method, url, body) {
-  const res = await fetch(url, {
-    method,
-    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+let STORE_ID = null;
+async function pf(method, url, body, attempt = 0) {
+  const headers = { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
+  if (STORE_ID) headers["X-PF-Store-Id"] = String(STORE_ID);
+  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
   const json = await res.json().catch(() => ({}));
+  if (res.status === 429 && attempt < 8) {
+    await new Promise((r) => setTimeout(r, 65000));
+    return pf(method, url, body, attempt + 1);
+  }
   if (!res.ok) throw new Error(`${method} ${url.replace(API, "")} -> ${res.status} ${json.error?.message || ""}`.trim());
   return json.result;
+}
+
+// The account has stores; mockups need the Rad Saturday store id.
+async function findStore() {
+  const stores = await pf("GET", `${API}/stores`);
+  const list = Array.isArray(stores) ? stores : [];
+  const rs = list.find((s) => /rad/i.test(s.name || "")) || list[0];
+  if (!rs) throw new Error("no Printful store found on this account");
+  return rs.id;
 }
 
 async function mockupFor(p) {
@@ -55,8 +67,11 @@ async function mockupFor(p) {
 }
 
 fs.mkdirSync(OUT, { recursive: true });
+STORE_ID = await findStore();
+console.log("fetch-mockups: store found, products to render:", items.length);
 let ok = 0;
 for (const p of items) {
+  await new Promise((r) => setTimeout(r, 4000));
   const file = path.join(OUT, `${p.sku.toLowerCase()}.jpg`);
   try {
     const url = await mockupFor(p);
