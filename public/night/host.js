@@ -65,7 +65,8 @@
   }
 
   function startGame(kind) {
-    if (players.length < 2) { $("warn").textContent = "Need at least 2 phones to start."; return; }
+    const need = kind === "mic" ? 3 : 2; // Mic Check votes need a third player to vote
+    if (players.length < need) { $("warn").textContent = "Need at least " + need + " phones to start this one."; return; }
     clearTimer();
     game = kind; round = 0; players.forEach((p) => (p.score = 0));
     if (kind === "trivia") { deck = shuffle(C.trivia).slice(0, 10); total = deck.length; nextTrivia(); }
