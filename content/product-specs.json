@@ -1,5 +1,5 @@
 {
-  "_source": "Printful product file guidelines, read from printful.com on 2026-12-12. Print file format: PNG or JPEG, 150 DPI minimum, sRGB. Re-check if Printful changes a spec.",
+  "_source": "Printful product file guidelines. Hoodie read from Printful's File guidelines tab on 2026-12-13; mug and poster read the same way on 2026-12-13. Tee not yet re-read. Re-check if Printful changes a spec.",
   "products": {
     "tee-bella-3001": {
       "printfulProductId": 71,
@@ -153,7 +153,50 @@
           ]
         }
       },
-      "technique": "DTG"
+      "technique": "DTG",
+      "verified": {
+        "date": "2026-12-13",
+        "dtgMinDpi": 150,
+        "dtgFrontMaxAreaIn": {
+          "S": [
+            11,
+            11
+          ],
+          "M": [
+            11.5,
+            11.5
+          ],
+          "L": [
+            12,
+            12
+          ],
+          "XL": [
+            13,
+            13
+          ],
+          "2XL-5XL": [
+            14,
+            14
+          ]
+        },
+        "dtgFrontRecommendedIn": [
+          14,
+          14
+        ],
+        "backMaxAreaIn": [
+          12,
+          16
+        ],
+        "sleeveMaxAreaIn": [
+          3,
+          12
+        ],
+        "outsideLabelIn": [
+          3,
+          3
+        ],
+        "note": "Art at 150 DPI can be placed smaller than the max area (e.g. 1374 px = 9.16 in). Placement size must be set in Printful, never upscaled."
+      }
     },
     "sticker-kisscut": {
       "printfulProductId": 358,
@@ -213,16 +256,77 @@
       "technique": "Digital printing (vinyl)"
     },
     "mug-white-glossy": {
-      "status": "NOT VERIFIED. Print area not yet read from Printful's editor. Fill in before any mug art is made.",
+      "status": "VERIFIED 2026-12-13 from Printful. Needs 300 DPI, so current art cannot be used.",
       "model": "White Glossy Mug (Printful)",
-      "priceFromUsd": 6.07,
-      "placements": {}
+      "technique": "Sublimation (ceramic, glossy)",
+      "printFileIn": {
+        "11oz": [
+          9,
+          3.5
+        ],
+        "15oz": [
+          9,
+          3.8
+        ],
+        "20oz": [
+          10.23,
+          4.01
+        ]
+      },
+      "minDpi": 300,
+      "pixelsAt300dpi": {
+        "11oz": [
+          2700,
+          1050
+        ],
+        "15oz": [
+          2700,
+          1140
+        ],
+        "20oz": [
+          3069,
+          1203
+        ]
+      },
+      "note": "Print area may vary by +/- 0.1 in. Avoid tiny text."
     },
     "poster-enhanced-matte": {
-      "status": "NOT VERIFIED. Print area not yet read from Printful's editor. Fill in before any poster art is made.",
-      "model": "Enhanced Matte Paper Poster (Printful)",
-      "priceFromUsd": 5.5,
-      "placements": {}
+      "status": "VERIFIED 2026-12-13 from Printful. Needs 300 DPI, so current art cannot be used.",
+      "model": "Enhanced Matte Paper Poster (in) (Printful)",
+      "technique": "Digital printing on paper",
+      "minDpi": 300,
+      "sizesIn": [
+        "5x7",
+        "6x8",
+        "8x10",
+        "8x12",
+        "8x20",
+        "9x11",
+        "10x10",
+        "10x24",
+        "11x14",
+        "11x17",
+        "12x12",
+        "12x16",
+        "12x18",
+        "14x14",
+        "16x16",
+        "16x20",
+        "16x24",
+        "18x18",
+        "18x24",
+        "20x20",
+        "20x24",
+        "20x28",
+        "20x30",
+        "24x24",
+        "24x32",
+        "24x36",
+        "28x28",
+        "28x40",
+        "30x40"
+      ],
+      "note": "Print file = trim size at 300 DPI. Example: 18x24 in = 5400x7200 px."
     }
   }
 }
