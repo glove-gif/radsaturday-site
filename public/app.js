@@ -120,6 +120,30 @@
     return null;
   }
   function money(cents) { return "$" + (cents / 100).toFixed(2); }
+  function renderChart(chart) {
+    var box = document.getElementById("pdpChart");
+    box.innerHTML = "";
+    if (!chart || !chart.rows || !chart.rows.length) { box.hidden = true; return; }
+    var cap = document.createElement("p");
+    cap.className = "small";
+    cap.textContent = "Size guide (" + (chart.unit === "in" ? "inches" : chart.unit) + "). " + chart.source;
+    var table = document.createElement("table");
+    var head = document.createElement("tr");
+    chart.columns.forEach(function (c) { var th = document.createElement("th"); th.scope = "col"; th.textContent = c; head.appendChild(th); });
+    var thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    chart.rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      r.forEach(function (cell) { var td = document.createElement("td"); td.textContent = cell; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    var wrap = document.createElement("div");
+    wrap.className = "chart-scroll";
+    wrap.appendChild(table);
+    box.appendChild(cap); box.appendChild(wrap);
+    box.hidden = false;
+  }
   function openPdp(p) {
     pdpSel = p;
     var img = document.getElementById("pdpImg");
@@ -133,6 +157,7 @@
     row.innerHTML = "";
     var sized = p.variants && p.variants.length > 0;
     document.querySelector("#pdp .sizes").hidden = !sized;
+    renderChart(p.sizeChart);
     if (sized) {
       p.variants.forEach(function (v, i) {
         var id = "pdp-size-" + i;
