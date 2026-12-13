@@ -65,7 +65,12 @@ async function placePrintfulOrder(session, item, variant, key) {
   };
   const r = await fetch("https://api.printful.com/orders", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    // Printful requires the store to be named on every order (store id is not a secret).
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      "X-PF-Store-Id": process.env.PRINTFUL_STORE_ID || "19231644",
+    },
     body: JSON.stringify(body),
   });
   if (!r.ok) {
