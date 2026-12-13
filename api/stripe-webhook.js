@@ -42,7 +42,8 @@ async function placePrintfulOrder(session, item, variant, key) {
   const body = {
     // Submit paid orders for fulfilment straight away (skip Printful's draft phase).
     confirm: true,
-    external_id: session.id,
+    // Printful limits external ids to 32 characters; the end of the Stripe session id stays unique.
+    external_id: session.id.slice(-32),
     recipient: {
       name,
       address1: addr.line1 || "",
