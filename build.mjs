@@ -13,6 +13,14 @@ const stats = read("stats.json");
 const videosFile = read("videos.json");
 const feed = read("feed.json");
 const merch = read("merch.json");
+// Real Printful mockups, fetched by scripts/fetch-mockups.mjs at build time.
+// A product gets a mockup only when its file exists; otherwise it shows its print art.
+for (const p of merch.items || merch) {
+  const rel = "/img/mockups/" + p.sku.toLowerCase() + ".jpg";
+  if ((p.type === "tee" || p.type === "hoodie") && existsSync(join(ROOT, "public", rel))) {
+    p.mockup = { src: rel, alt: p.name + ", shown on a black " + p.type + ". Printful mockup.", width: 1000, height: 1000 };
+  }
+}
 const faqs = read("faqs.json");
 
 // ---------- validation: stop the build with a plain list of problems ----------
@@ -193,7 +201,7 @@ const shopSection = (() => {
   const body = products.length
     ? `<div class="grid shop-grid">${products.map((p) => `
       <article class="product ${p.status === "live" && (p.shopUrl || (p.priceCents && p.artChecked)) ? "" : "locked"}">
-        <div class="pimg">${p.images?.[0] ? `<img src="${esc(p.images[0].src)}" alt="${esc(p.images[0].alt)}" width="${p.images[0].width}" height="${p.images[0].height}" loading="lazy" />` : `<span class="fph">★</span>`}</div>
+        <div class="pimg">${p.mockup ? `<img src="${esc(p.mockup.src)}" alt="${esc(p.mockup.alt)}" width="${p.mockup.width}" height="${p.mockup.height}" loading="lazy" />` : p.images?.[0] ? `<img src="${esc(p.images[0].src)}" alt="${esc(p.images[0].alt)}" width="${p.images[0].width}" height="${p.images[0].height}" loading="lazy" />` : `<span class="fph">★</span>`}</div>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb || "")}</p>
         ${p.status === "live" && p.priceCents && p.artChecked && p.variants ? `<label class="size-pick">Size <select data-size>${p.variants.map((v) => `<option value="${esc(v.size)}">${esc(v.size)}${v.upchargeCents ? ` (+$${(v.upchargeCents/100).toFixed(2)})` : ""}</option>`).join("")}</select></label>` : ""}
@@ -275,6 +283,7 @@ const pdpItems = merch.items
     sku: p.sku, name: p.name, blurb: p.blurb || "", price: p.price || "", priceCents: p.priceCents,
     img: p.images[0], variants: (p.variants || []).map((v) => ({ size: v.size, upchargeCents: v.upchargeCents || 0 })),
     sizeChart: p.sizeChart || null,
+    mockup: p.mockup || null,
   }));
 const pdpData = JSON.stringify(pdpItems).replace(/</g, "\\u003c");
 
@@ -282,9 +291,13 @@ const pdpDialog = `
 <dialog id="pdp" class="pdp" aria-label="Product">
   <div class="player-bar"><span id="pdpTitle"></span><button class="x" id="pdpClose" aria-label="Close">✕</button></div>
   <div class="pdp-body">
+    <div class="pdp-views" role="group" aria-label="Picture">
+      <button type="button" id="pdpShowMock" class="on" aria-pressed="true">Shirt</button>
+      <button type="button" id="pdpShowArt" aria-pressed="false">Print art</button>
+    </div>
     <figure class="pdp-art" id="pdpArt">
       <img id="pdpImg" alt="" width="1" height="1" />
-      <figcaption class="small">Tap the art to zoom</figcaption>
+      <figcaption class="small" id="pdpCap">Flat shirt mockup. Tap to zoom.</figcaption>
     </figure>
     <div class="pdp-info">
       <p id="pdpBlurb"></p>

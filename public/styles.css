@@ -241,3 +241,8 @@ p{margin:0}
 .pdp-chart table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .pdp-chart th, .pdp-chart td { border: 1px solid rgba(255,244,224,.25); padding: 6px 8px; text-align: left; white-space: nowrap; }
 .pdp-chart th { background: var(--card); }
+
+/* Shirt mockup / print art switch in the product view */
+.pdp-views { display: flex; gap: 8px; margin-bottom: 8px; }
+.pdp-views button { min-height: 44px; padding: 0 14px; border: 2px solid var(--mute); background: transparent; color: var(--ink); border-radius: 999px; cursor: pointer; font: inherit; }
+.pdp-views button.on { background: var(--grad); border-color: transparent; color: #14081f; font-weight: 700; }
