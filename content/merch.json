@@ -201,7 +201,47 @@
         {
           "size": "11 oz",
           "variantId": 1320,
-          "upchargeCents": 0
+          "upchargeCents": 0,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-mug.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1050,
+            "width": 2700,
+            "height": 1050,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "15 oz",
+          "variantId": 4830,
+          "upchargeCents": 205,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-mug-15.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1140,
+            "width": 2700,
+            "height": 1140,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "20 oz",
+          "variantId": 16586,
+          "upchargeCents": 365,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-mug-20.png",
+          "printfulPosition": {
+            "area_width": 3069,
+            "area_height": 1203,
+            "width": 3069,
+            "height": 1203,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
         }
       ],
       "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-mug.png",
@@ -447,7 +487,47 @@
         {
           "size": "11 oz",
           "variantId": 1320,
-          "upchargeCents": 0
+          "upchargeCents": 0,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-mug.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1050,
+            "width": 2700,
+            "height": 1050,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "15 oz",
+          "variantId": 4830,
+          "upchargeCents": 205,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-mug-15.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1140,
+            "width": 2700,
+            "height": 1140,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "20 oz",
+          "variantId": 16586,
+          "upchargeCents": 365,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-mug-20.png",
+          "printfulPosition": {
+            "area_width": 3069,
+            "area_height": 1203,
+            "width": 3069,
+            "height": 1203,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
         }
       ],
       "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d2-mug.png",
@@ -693,7 +773,47 @@
         {
           "size": "11 oz",
           "variantId": 1320,
-          "upchargeCents": 0
+          "upchargeCents": 0,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-mug.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1050,
+            "width": 2700,
+            "height": 1050,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "15 oz",
+          "variantId": 4830,
+          "upchargeCents": 205,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-mug-15.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1140,
+            "width": 2700,
+            "height": 1140,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "20 oz",
+          "variantId": 16586,
+          "upchargeCents": 365,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-mug-20.png",
+          "printfulPosition": {
+            "area_width": 3069,
+            "area_height": 1203,
+            "width": 3069,
+            "height": 1203,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
         }
       ],
       "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d3-mug.png",
@@ -939,7 +1059,47 @@
         {
           "size": "11 oz",
           "variantId": 1320,
-          "upchargeCents": 0
+          "upchargeCents": 0,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-mug.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1050,
+            "width": 2700,
+            "height": 1050,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "15 oz",
+          "variantId": 4830,
+          "upchargeCents": 205,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-mug-15.png",
+          "printfulPosition": {
+            "area_width": 2700,
+            "area_height": 1140,
+            "width": 2700,
+            "height": 1140,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
+        },
+        {
+          "size": "20 oz",
+          "variantId": 16586,
+          "upchargeCents": 365,
+          "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-mug-20.png",
+          "printfulPosition": {
+            "area_width": 3069,
+            "area_height": 1203,
+            "width": 3069,
+            "height": 1203,
+            "top": 0,
+            "left": 0,
+            "limit_to_print_area": true
+          }
         }
       ],
       "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d4-mug.png",
