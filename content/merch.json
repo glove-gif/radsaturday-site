@@ -38,14 +38,23 @@
       "sku": "RS-D1-STK",
       "name": "Saturday Mornings Only sticker",
       "type": "sticker",
-      "status": "coming-soon",
+      "status": "live",
       "price": "$3.50",
       "priceCents": 350,
       "blurb": "Original kiss-cut sticker of the glowing TV and cereal bowl.",
-      "artChecked": false,
+      "artChecked": true,
       "specRef": "sticker-kisscut",
-      "images": [],
-      "shopUrl": ""
+      "images": [
+        {
+          "src": "/img/merch/rs-d1-saturday-mornings.png",
+          "alt": "Original retro sticker reading Saturday Mornings Only, with a glowing TV and a cereal bowl.",
+          "width": 1145,
+          "height": 1374
+        }
+      ],
+      "shopUrl": "",
+      "printfulVariantId": 10163,
+      "printfulFileUrl": "https://radsaturday.com/img/merch/rs-d1-saturday-mornings.png"
     },
     {
       "sku": "RS-D1-MUG",
