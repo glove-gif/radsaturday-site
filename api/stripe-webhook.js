@@ -38,6 +38,8 @@ async function placePrintfulOrder(session, item, variant, key) {
   const addr = session.shipping_details?.address || {};
   const name = session.shipping_details?.name || session.customer_details?.name || "";
   const body = {
+    // Submit paid orders for fulfilment straight away (skip Printful's draft phase).
+    confirm: true,
     external_id: session.id,
     recipient: {
       name,
