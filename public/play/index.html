@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rad Saturday Game Night</title>
+<meta name="description" content="Rad Saturday Game Night: a retro 80s and 90s party trivia game for the big screen." />
+<link rel="stylesheet" href="/play/play.css" />
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">RAD SATURDAY</a>
+  <span class="tag">▶ GAME NIGHT</span>
+</header>
+
+<main id="app">
+  <section id="setup" class="panel">
+    <h1>Game Night</h1>
+    <p class="lede">Put the big screen on one laptop. Add up to 8 players, then start the trivia. Everyone can see the screen; the host taps the winner of each question.</p>
+    <form id="setupForm">
+      <label>Players (one per line, 2 to 8)
+        <textarea id="names" rows="8" placeholder="Alex&#10;Sam&#10;Jordan"></textarea>
+      </label>
+      <label>Questions
+        <select id="count">
+          <option value="5">5 questions</option>
+          <option value="8" selected>8 questions</option>
+          <option value="12">12 questions</option>
+        </select>
+      </label>
+      <p id="setupError" class="error" hidden></p>
+      <button class="btn" type="submit">Start the game</button>
+    </form>
+  </section>
+
+  <section id="play" class="panel" hidden>
+    <div class="hud">
+      <span id="progress"></span>
+      <span id="timer" class="timer">15</span>
+    </div>
+    <h2 id="question"></h2>
+    <ol id="choices" class="choices"></ol>
+    <div class="row">
+      <p class="hint">Host: when a player answers first and right, tap their name. Wrong answers score nothing.</p>
+    </div>
+    <div id="winners" class="winners"></div>
+    <div class="row buttons">
+      <button class="btn ghost" id="revealBtn" type="button">Show answer</button>
+      <button class="btn" id="nextBtn" type="button" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="scores" class="panel" hidden>
+    <h2>Scoreboard</h2>
+    <ol id="board" class="board"></ol>
+    <div class="row buttons">
+      <button class="btn" id="againBtn" type="button">Play again</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Original retro trivia by Rad Saturday. Not affiliated with any other brand.</p>
+</footer>
+
+<script src="/play/play.js"></script>
+</body>
+</html>
