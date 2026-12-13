@@ -144,11 +144,28 @@
     box.appendChild(cap); box.appendChild(wrap);
     box.hidden = false;
   }
+  function showPdpPicture(mode) {
+    var p = pdpSel;
+    var img = document.getElementById("pdpImg");
+    var useMock = mode === "mock" && p.mockup;
+    var src = useMock ? p.mockup : p.img;
+    img.src = src.src; img.alt = src.alt || "";
+    img.width = src.width; img.height = src.height;
+    document.getElementById("pdpCap").textContent = useMock
+      ? "Flat shirt mockup, not a photo. Tap to zoom."
+      : "Print art. Tap to zoom.";
+    document.getElementById("pdpShowMock").hidden = !p.mockup;
+    document.getElementById("pdpShowMock").className = useMock ? "on" : "";
+    document.getElementById("pdpShowMock").setAttribute("aria-pressed", useMock ? "true" : "false");
+    document.getElementById("pdpShowArt").className = useMock ? "" : "on";
+    document.getElementById("pdpShowArt").setAttribute("aria-pressed", useMock ? "false" : "true");
+    document.getElementById("pdpArt").classList.remove("zoomed");
+  }
+  document.getElementById("pdpShowMock").addEventListener("click", function () { showPdpPicture("mock"); });
+  document.getElementById("pdpShowArt").addEventListener("click", function () { showPdpPicture("art"); });
   function openPdp(p) {
     pdpSel = p;
-    var img = document.getElementById("pdpImg");
-    img.src = p.img.src; img.alt = p.img.alt || "";
-    img.width = p.img.width; img.height = p.img.height;
+    showPdpPicture(p.mockup ? "mock" : "art");
     document.getElementById("pdpTitle").textContent = p.name;
     document.getElementById("pdpBlurb").textContent = p.blurb;
     document.getElementById("pdpPrice").textContent = p.price;

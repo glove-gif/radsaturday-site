@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "buildCommand": "node build.mjs",
+  "buildCommand": "node scripts/fetch-mockups.mjs && node build.mjs",
   "outputDirectory": "dist",
   "installCommand": "",
   "headers": [

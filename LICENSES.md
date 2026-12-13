@@ -11,3 +11,9 @@
 | Game Night background music (Suno) | None in the repo yet. Planned: Suno songs made on Aaron's paid Suno plan | Suno paid-plan terms; confirm commercial use and attribution on the day each track is downloaded | Pending: log each track's Suno ID and plan here before it ships |
 | Game Night host voice (ElevenLabs) | None in the repo yet. Planned: an ElevenLabs voice on a commercial-use plan | ElevenLabs plan terms; keep the voice ID and plan in this row | Pending: confirm the plan allows commercial use before any voice clip ships |
 | Game Night art (ChatGPT) | None in the repo yet. Planned: art made in ChatGPT per CLAUDE.md §7 | OpenAI terms of use (user owns output); see CLAUDE.md §0 rule 7 | Pending: check the art against §7 and log each file here |
+
+## Product mockups (generated at build)
+
+- **Source:** Printful's mockup generator (Printful account, front placement, Black tee and hoodie), saved by `scripts/fetch-mockups.mjs` at build time to `public/img/mockups/`.
+- **License:** Printful's terms let the store show generated mockups of the products it sells. Printful's own product photos are not used.
+- **Not produced:** no mockups exist until the build has `PRINTFUL_API_KEY`. Products without one show the print art.
