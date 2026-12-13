@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join Game Night · Rad Saturday</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/play/play.css">
+  <style>
+    main { max-width: 420px; margin: 0 auto; padding: 24px 16px; }
+    input { width: 100%; box-sizing: border-box; font: inherit; font-size: 20px; padding: 14px; margin: 6px 0 14px; border-radius: 10px; border: 3px solid #ff2d95; background: #14081f; color: #fff4e0; }
+    button { width: 100%; min-height: 52px; font: inherit; font-size: 18px; font-weight: 800; border: 0; border-radius: 12px; background: linear-gradient(100deg,#ff2d95,#ffd23f); color: #14081f; box-shadow: 4px 4px 0 #00e5ff; cursor: pointer; }
+    .err { color: #ffd23f; min-height: 1.4em; }
+    .big { font-size: 28px; font-weight: 800; text-align: center; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Join Game Night</h1>
+    <form id="form">
+      <label for="code">Room code</label>
+      <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" inputmode="text" required>
+      <label for="name">Your name (20 letters max)</label>
+      <input id="name" maxlength="20" autocomplete="off" required>
+      <button type="submit" id="go">Join</button>
+      <p class="err" id="err"></p>
+    </form>
+    <p class="big" id="waiting" hidden>You're in. Look at the TV.</p>
+  </main>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/night/config.js"></script>
+  <script src="/night/night.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("form");
+      const codeInput = document.getElementById("code");
+      const nameInput = document.getElementById("name");
+      const err = document.getElementById("err");
+      const waiting = document.getElementById("waiting");
+      const prefill = NightRoom.cleanCode(new URLSearchParams(location.search).get("code"));
+      if (prefill) codeInput.value = prefill;
+
+      // A stable id per phone, so a refresh does not add you twice.
+      let myId = sessionStorage.getItem("night-player-id");
+      if (!myId) { myId = Math.random().toString(36).slice(2, 12); sessionStorage.setItem("night-player-id", myId); }
+
+      let room = null;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const code = NightRoom.cleanCode(codeInput.value);
+        const name = nameInput.value.trim().slice(0, 20);
+        if (code.length !== 4) { err.textContent = "Room codes have 4 letters."; return; }
+        if (!name) { err.textContent = "Add a name."; return; }
+        err.textContent = "Joining…";
+        if (room) room.leave();
+        room = NightRoom.connect(code, "player", {
+          onStatus(status) {
+            if (status === "SUBSCRIBED") {
+              room.send({ t: "join", id: myId, name: name });
+            } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+              err.textContent = "Could not reach that room. Check the code and try again.";
+            }
+          },
+          onMessage(msg) {
+            if (msg.t === "roster" && Array.isArray(msg.players) && msg.players.some((p) => p.id === myId)) {
+              form.hidden = true;
+              waiting.hidden = false;
+            }
+            if (msg.t === "full" && msg.to === myId) {
+              err.textContent = "That room is full.";
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
