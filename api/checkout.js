@@ -29,6 +29,7 @@ export default async function handler(req, res) {
     try { body = JSON.parse(body); } catch { body = null; }
   }
   const sku = String(body?.sku || "");
+  const size = String(body?.size || "");
   const qty = Math.floor(Number(body?.quantity || 1));
   if (!sku || !Number.isFinite(qty) || qty < 1 || qty > MAX_QTY) {
     res.status(400).json({ ok: false, error: "bad_request" });
@@ -41,6 +42,20 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Sized items (tees, hoodies) need a size from the catalog; the price adds that size's upcharge.
+  const sized = Array.isArray(item.variants) && item.variants.length > 0;
+  const variant = sized ? item.variants.find((v) => v.size === size) : null;
+  if (sized && !variant) {
+    res.status(400).json({ ok: false, error: "size_required" });
+    return;
+  }
+  if (!sized && size) {
+    res.status(400).json({ ok: false, error: "size_not_offered" });
+    return;
+  }
+  const unitCents = item.priceCents + (variant ? Number(variant.upchargeCents || 0) : 0);
+  const displayName = variant ? `${item.name} (${variant.size})` : item.name;
+
   const form = new URLSearchParams();
   form.append("mode", "payment");
   form.append("success_url", `${SITE}/?order=thanks`);
@@ -48,10 +63,11 @@ export default async function handler(req, res) {
   form.append("shipping_address_collection[allowed_countries][0]", "US");
   form.append("line_items[0][quantity]", String(qty));
   form.append("line_items[0][price_data][currency]", "usd");
-  form.append("line_items[0][price_data][unit_amount]", String(item.priceCents));
-  form.append("line_items[0][price_data][product_data][name]", item.name);
+  form.append("line_items[0][price_data][unit_amount]", String(unitCents));
+  form.append("line_items[0][price_data][product_data][name]", displayName);
   form.append("metadata[sku]", item.sku);
   form.append("metadata[quantity]", String(qty));
+  if (variant) form.append("metadata[size]", variant.size);
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
