@@ -17,6 +17,27 @@
     { q: "What were the bright, rounded letters on 1980s posters and cereal boxes often called?", c: ["Bubble letters", "Block serif", "Script", "Stencil"], a: 0 }
   ];
 
+
+  // Game 2: which came out first? Original years, widely reported dates.
+  var ORDER_QUESTIONS = [
+    { q: "Which came out FIRST?", c: ["Compact cassette", "VHS tape", "3.5-inch floppy disk", "Audio CD"], a: 0 },
+    { q: "Which came out FIRST?", c: ["8-inch floppy disk", "3.5-inch floppy disk", "Audio CD", "VHS tape"], a: 0 },
+    { q: "Which came out FIRST?", c: ["Audio CD", "3.5-inch floppy disk", "Color TV broadcasting in the US", "Compact cassette"], a: 2 },
+    { q: "Which came out FIRST?", c: ["VHS tape", "Compact cassette", "Audio CD", "3.5-inch floppy disk"], a: 1 }
+  ];
+
+  // Game 3: true or fake?
+  var TF_QUESTIONS = [
+    { q: "The compact cassette was introduced in 1963.", c: ["True", "Fake"], a: 0 },
+    { q: "The 3.5-inch floppy disk was introduced in 1981.", c: ["True", "Fake"], a: 0 },
+    { q: "A CD could hold about 200 minutes of audio.", c: ["True", "Fake"], a: 1 },
+    { q: "A high-density 3.5-inch floppy held about 1.44 megabytes.", c: ["True", "Fake"], a: 0 },
+    { q: "Floppy disks had a ceramic core instead of magnetic material.", c: ["True", "Fake"], a: 1 },
+    { q: "Cassette tapes could be erased and recorded over.", c: ["True", "Fake"], a: 0 },
+    { q: "Regular color TV broadcasts in the US began in 1954.", c: ["True", "Fake"], a: 0 },
+    { q: "A standard audio CD holds about 74 minutes of music.", c: ["True", "Fake"], a: 0 }
+  ];
+
   var POINTS = [3, 2, 1];
   var SECONDS = 15;
 
@@ -48,10 +69,12 @@
     }
     err.hidden = true;
     var count = parseInt($("count").value, 10);
+    state.game = document.querySelector('input[name=game]:checked').value;
     state.players = names;
     state.scores = {};
     names.forEach(function (n) { state.scores[n] = 0; });
-    state.questions = shuffle(QUESTIONS).slice(0, count);
+    var pool = state.game === 'order' ? ORDER_QUESTIONS : state.game === 'tf' ? TF_QUESTIONS : QUESTIONS;
+    state.questions = shuffle(pool).slice(0, Math.min(count, pool.length));
     state.index = 0;
     nextQuestion();
   }
