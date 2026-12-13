@@ -21,6 +21,15 @@
     <div class="code" id="code">····</div>
     <p id="count">0 players</p>
     <ul class="roster" id="roster"></ul>
+    <section id="gate" class="gate" hidden>
+      <p><b>Rad Saturday Game Volume 1</b> · $9.99, one purchase. Unlocks all four games for this TV.</p>
+      <button id="buy">Buy Game Volume 1</button>
+      <p>Already bought? Enter your unlock code:</p>
+      <input id="code" autocomplete="off" spellcheck="false" placeholder="Unlock code">
+      <button id="redeem">Unlock</button>
+    </section>
+    <p id="gateOk" class="gateok" hidden>Game Volume 1 unlocked for this TV.</p>
+    <p id="gateMsg" class="warn"></p>
     <div class="picker">
       <button data-game="trivia">▶ Cassette Quiz</button>
       <button data-game="mic">▶ Mic Check</button>
@@ -41,6 +50,7 @@
   <script src="/night/config.js"></script>
   <script src="/night/night.js"></script>
   <script src="/night/content.js"></script>
+  <script src="/night/gate.js"></script>
   <script src="/night/host.js"></script>
 </body>
 </html>

@@ -65,6 +65,7 @@
   }
 
   function startGame(kind) {
+    if (!window.RS_UNLOCKED) { $("warn").textContent = "Buy Game Volume 1 or enter an unlock code first."; return; }
     const need = kind === "mic" ? 3 : 2; // Mic Check votes need a third player to vote
     if (players.length < need) { $("warn").textContent = "Need at least " + need + " phones to start this one."; return; }
     clearTimer();

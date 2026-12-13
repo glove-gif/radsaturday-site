@@ -25,3 +25,9 @@ canvas { background: #0b0512; border: 3px solid var(--cyan); border-radius: 12px
 .controls { display: flex; gap: 12px; justify-content: center; padding: 12px; }
 .controls button { min-height: 44px; font-size: 14px; }
 [hidden] { display: none !important; }
+
+/* Purchase gate on the TV lobby */
+.gate { margin: 1rem auto; max-width: 36rem; text-align: center; }
+.gate input { font: inherit; padding: .5rem .75rem; width: 16rem; border-radius: 8px; border: 2px solid var(--pink); background: var(--card); color: var(--ink); }
+.gate button, .gate input + button { margin: .25rem; }
+.gateok { color: var(--cyan); font-weight: 600; }
