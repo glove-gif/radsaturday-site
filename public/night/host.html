@@ -3,72 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Game Night · TV host · Rad Saturday</title>
+  <title>Game Night · TV · Rad Saturday</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/play/play.css">
-  <style>
-    .lobby { text-align: center; }
-    .code { font-family: "Press Start 2P", monospace; font-size: clamp(36px, 9vw, 96px); letter-spacing: .15em; color: var(--sun, #ffd23f); margin: 16px 0; }
-    .joinurl { color: var(--cyan, #00e5ff); word-break: break-all; }
-    .roster { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 24px 0; }
-    .roster li { background: #22103a; border: 3px solid #ff2d95; box-shadow: 4px 4px 0 #00e5ff; padding: 8px 14px; border-radius: 10px; font-weight: 700; }
-    .status { opacity: .75; font-size: 14px; }
-  </style>
+  <link rel="stylesheet" href="/night/night.css">
 </head>
-<body>
-  <main class="lobby">
-    <p class="status" id="conn">Connecting…</p>
-    <h1>Game Night</h1>
+<body class="tv">
+  <header class="tvbar">
+    <span class="logo">RAD SATURDAY</span>
+    <span id="conn" class="status">Connecting…</span>
+    <span id="nowPlaying" class="status"></span>
+  </header>
+
+  <main id="lobby" class="lobby">
     <p>Join on your phone at</p>
     <p class="joinurl" id="joinUrl"></p>
     <p>Room code</p>
     <div class="code" id="code">····</div>
     <p id="count">0 players</p>
     <ul class="roster" id="roster"></ul>
+    <div class="picker">
+      <button data-game="trivia">▶ Cassette Quiz</button>
+      <button data-game="mic">▶ Mic Check</button>
+      <button data-game="odd">▶ Odd One Out</button>
+      <button data-game="sketch">▶ Pixel Sketch</button>
+    </div>
+    <p class="warn" id="warn"></p>
   </main>
+
+  <section id="stage" class="stage" hidden></section>
+
+  <footer class="controls">
+    <button id="skip">Skip ahead</button>
+    <button id="end">End game</button>
+  </footer>
 
   <script src="/vendor/supabase.js"></script>
   <script src="/night/config.js"></script>
   <script src="/night/night.js"></script>
-  <script>
-    (function () {
-      const MAX_PLAYERS = 30;
-      const code = NightRoom.makeCode();
-      const players = [];
-      document.getElementById("code").textContent = code;
-      const joinUrl = location.origin + "/night/join?code=" + code;
-      document.getElementById("joinUrl").textContent = joinUrl;
-
-      function render() {
-        document.getElementById("count").textContent = players.length + (players.length === 1 ? " player" : " players");
-        const list = document.getElementById("roster");
-        list.innerHTML = "";
-        players.forEach((p) => {
-          const li = document.createElement("li");
-          li.textContent = p.name;
-          list.appendChild(li);
-        });
-      }
-
-      function broadcastRoster() {
-        room.send({ t: "roster", players: players.map((p) => ({ id: p.id, name: p.name })) });
-      }
-
-      const room = NightRoom.connect(code, "host", {
-        onStatus(status) {
-          document.getElementById("conn").textContent = status === "SUBSCRIBED" ? "Live. Room is open." : "Connecting… (" + status + ")";
-        },
-        onMessage(msg) {
-          if (msg.t === "join" && msg.id && msg.name) {
-            if (players.some((p) => p.id === msg.id)) { broadcastRoster(); return; }
-            if (players.length >= MAX_PLAYERS) { room.send({ t: "full", to: msg.id }); return; }
-            players.push({ id: String(msg.id).slice(0, 40), name: String(msg.name).slice(0, 20) });
-            render();
-            broadcastRoster();
-          }
-        }
-      });
-    })();
-  </script>
+  <script src="/night/content.js"></script>
+  <script src="/night/host.js"></script>
 </body>
 </html>
